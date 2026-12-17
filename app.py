@@ -112,7 +112,10 @@ def render_message(msg: dict) -> None:
     with st.chat_message(msg["role"], avatar="🧑‍💼" if msg["role"] == "user" else "🧠"):
         st.markdown(msg["content"])
         if msg["role"] == "assistant":
-            render_sources(msg.get("sources", []), related=msg.get("refused", False))
+            if msg.get("live"):
+                render_live(msg["live"])
+            else:
+                render_sources(msg.get("sources", []), related=msg.get("refused", False))
             if not msg.get("error"):
                 st.feedback("thumbs", key=f"fb_{msg['id']}")
 
@@ -131,6 +134,11 @@ def ask(question: str, module: str | None, retriever: Retriever) -> dict:
     msg = {"id": uuid.uuid4().hex[:10], "role": "assistant", "sources": [], "refused": False}
     try:
         ans = rag.answer(question, retriever, module=module, history=history_pairs())
+        if ans.refused and odoo_live.load_settings() is not None:
+            live = live_lookup(question)  # maybe it is a question about live data
+            if live:
+                msg.update(content=live["summary"], live=live)
+                return msg
         msg["content"] = ans.text
         msg["refused"] = ans.refused
         msg["sources"] = [s.__dict__ for s in ans.sources]
@@ -234,6 +242,34 @@ def get_odoo_client() -> odoo_live.OdooClient:
     if settings is None:
         raise odoo_live.OdooError("not configured", "Live Odoo is not configured.")
     return odoo_live.OdooClient(settings)
+
+
+def live_lookup(question: str) -> dict | None:
+    """Answer from live Odoo data if the question matches a read-only query, else None."""
+    try:
+        key, params = odoo_live.route(question)
+        if key is None:
+            return None
+        result = odoo_live.run_query(get_odoo_client(), key, params)
+        try:
+            summary = odoo_live.summarise(question, result)
+        except llm.LLMError as exc:
+            summary = f"*(AI summary unavailable: {exc.user_message})*"
+    except odoo_live.OdooError as exc:
+        log.warning("Odoo error: %s", exc)
+        get_odoo_client.clear()
+        return None
+    return {"summary": f"🔌 **From your live Odoo data:** {result.query.label}, {result.total} record(s)\n\n{summary}",
+            "rows": result.rows, "columns": result.query.columns, "model": result.query.model,
+            "domain": repr(result.domain), "limit": result.params["limit"]}
+
+
+def render_live(live: dict) -> None:
+    if live["rows"]:
+        st.dataframe(pd.DataFrame(live["rows"]).rename(columns=live["columns"]), hide_index=True, width="stretch")
+    with st.expander("🔍 How this was fetched (read-only)"):
+        st.markdown(f"Model `{live['model']}`, method `search_read`, at most {live['limit']} rows.")
+        st.code(f"domain = {live['domain']}", language="python")
 
 
 def run_live(question: str, key: str | None = None, params: dict | None = None) -> None:

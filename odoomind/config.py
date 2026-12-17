@@ -45,6 +45,10 @@ TOP_K = 5
 # Tuned with scripts/eval.py --retrieval-only (see README).
 MIN_SIMILARITY = 0.65  # eval 2026-12-18: in-scope min 0.701, out-of-scope max 0.592
 
+# --- Live Odoo --------------------------------------------------------------
+# Odoo stores datetimes in UTC. "Today" for users is computed in this offset (Pakistan = UTC+5).
+LOCAL_UTC_OFFSET_HOURS = 5
+
 # --- App limits -------------------------------------------------------------
 MAX_QUESTIONS_PER_SESSION = 30
 MAX_QUESTION_CHARS = 500
