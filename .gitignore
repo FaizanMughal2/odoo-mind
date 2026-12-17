@@ -18,3 +18,4 @@ Thumbs.db
 
 # Local eval output
 eval_report*.json
+.cache/

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 GENERATION_MODEL = "gemini-3.5-flash-lite"
 # Current Gemini embedding model. It takes no task_type; the task goes in the text
 # instead (see llm.embed). "gemini-embedding-001" is also supported by llm.py.
-EMBEDDING_MODEL = "gemini-embedding-2"
+EMBEDDING_MODEL = "gemini-embedding-001"
 # 768 keeps the committed index small; gemini-embedding-2 supports 128..3072.
 EMBEDDING_DIM = 768
 MAX_OUTPUT_TOKENS = 1024

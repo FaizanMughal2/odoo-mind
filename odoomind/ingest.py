@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from dataclasses import asdict, dataclass
@@ -123,10 +124,27 @@ def _sections(body: str) -> list[tuple[str, str]]:
     return sections
 
 
+def _merge_small_sections(sections: list[tuple[str, str]], limit: int) -> list[tuple[str, str]]:
+    """Join consecutive short sections (keeping their headings inline) while they fit in one chunk.
+
+    Many doc pages have short sections; one chunk per section would waste embedding quota
+    and give the model fragments without context.
+    """
+    merged: list[tuple[str, str]] = []
+    for path, text in sections:
+        if merged and len(merged[-1][1]) + len(text) + 60 <= limit:
+            prev_path, prev_text = merged[-1]
+            heading = path.split(" > ")[-1]
+            merged[-1] = (prev_path, f"{prev_text}\n\n**{heading}**\n\n{text}")
+        else:
+            merged.append((path, text))
+    return merged
+
+
 def chunk_document(doc: Document) -> list[Chunk]:
     limit, overlap = config.CHUNK_MAX_CHARS, config.CHUNK_OVERLAP_CHARS
     chunks: list[Chunk] = []
-    for section, text in _sections(doc.body):
+    for section, text in _merge_small_sections(_sections(doc.body), limit):
         # 1. Paragraphs, with over-long ones split on sentence boundaries.
         paragraphs: list[str] = []
         for p in re.split(r"\n\s*\n", text):
@@ -172,6 +190,27 @@ def chunk_header(chunk: Chunk) -> str:
 
 # --- Build ------------------------------------------------------------------
 
+CACHE_FILE = config.ROOT / ".cache" / "embeddings.npz"
+
+
+def _cache_key(text: str, title: str) -> str:
+    raw = f"{config.EMBEDDING_MODEL}|{config.EMBEDDING_DIM}|{title}|{text}"
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()
+
+
+def _load_cache() -> dict[str, np.ndarray]:
+    if not CACHE_FILE.exists():
+        return {}
+    with np.load(CACHE_FILE) as data:
+        return {k: data[k] for k in data.files}
+
+
+def _save_cache(cache: dict[str, np.ndarray]) -> None:
+    CACHE_FILE.parent.mkdir(exist_ok=True)
+    tmp = CACHE_FILE.with_name("embeddings.tmp.npz")
+    np.savez(tmp, **cache)
+    tmp.replace(CACHE_FILE)
+
 def build_index(log=print) -> tuple[int, int]:
     """Chunk every document, embed all chunks and write the index files. Returns (n_chunks, dim)."""
     docs = load_documents()
@@ -182,13 +221,23 @@ def build_index(log=print) -> tuple[int, int]:
 
     texts = [f"{chunk_header(c)}\n\n{c.text}" for c in chunks]
     titles = [c.title for c in chunks]
-    parts = []
+
+    # Embedding cache: free tier allows ~1000 embed requests per day, so a build that stops
+    # on quota must resume where it left off instead of starting again.
+    cache = _load_cache()
+    keys = [_cache_key(t, ti) for t, ti in zip(texts, titles)]
+    todo = [i for i, k in enumerate(keys) if k not in cache]
+    log(f"{len(texts) - len(todo)} chunks already embedded (cache), {len(todo)} to embed")
     size = config.EMBED_BATCH_SIZE
-    for start in range(0, len(texts), size):
-        batch = texts[start:start + size]
-        parts.append(llm.embed(batch, "document", titles[start:start + size], retries=config.RETRIES_BUILD))
-        log(f"  embedded {min(start + size, len(texts))}/{len(texts)}")
-    matrix = np.vstack(parts).astype(np.float32)
+    for start in range(0, len(todo), size):
+        idx = todo[start:start + size]
+        vectors = llm.embed([texts[i] for i in idx], "document", [titles[i] for i in idx],
+                            retries=config.RETRIES_BUILD)
+        for i, v in zip(idx, vectors):
+            cache[keys[i]] = v
+        _save_cache(cache)
+        log(f"  embedded {min(start + size, len(todo))}/{len(todo)}")
+    matrix = np.vstack([cache[k] for k in keys]).astype(np.float32)
     if matrix.shape[0] != len(chunks):
         raise RuntimeError(f"Embedding count {matrix.shape[0]} does not match chunk count {len(chunks)}")
 

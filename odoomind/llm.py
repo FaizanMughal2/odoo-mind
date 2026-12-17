@@ -30,6 +30,13 @@ class RateLimitError(LLMError):
     )
 
 
+class DailyQuotaError(RateLimitError):
+    user_message = (
+        "OdooMind has used today's free AI quota. Please come back tomorrow "
+        "(the quota resets at midnight Pacific time)."
+    )
+
+
 class ConfigError(LLMError):
     user_message = "The app is missing its API key. The owner needs to add GEMINI_API_KEY to the secrets."
 
@@ -73,6 +80,8 @@ def _call_with_retry(fn, retries: int):
             return fn()
         except errors.APIError as exc:
             code = getattr(exc, "code", None)
+            if code == 429 and "PerDay" in str(exc):
+                raise DailyQuotaError(str(exc)) from exc  # waiting a minute will not help
             retryable = code == 429 or (code is not None and code >= 500)
             if not retryable or attempt == retries:
                 if code == 429:
