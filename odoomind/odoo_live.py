@@ -214,7 +214,8 @@ QUERIES: dict[str, Query] = {q.key: q for q in [
           {"name": "Receipt", "partner_id": "Vendor", "scheduled_date": "Scheduled", "origin": "Source",
            "state": "Status"}),
     Query("low_stock", "Low stock products", "storable products with on-hand quantity at or below a threshold",
-          "product.product", ["display_name", "default_code", "qty_available", "uom_id"], "qty_available asc",
+          # qty_available is computed (not stored): Odoo cannot ORDER BY it, so run_query sorts in Python.
+          "product.product", ["display_name", "default_code", "qty_available", "uom_id"], "default_code, id",
           lambda c, p: _storable(c) + [("qty_available", "<=", float(p.get("threshold") or 5))],
           {"display_name": "Product", "default_code": "Reference", "qty_available": "On hand", "uom_id": "Unit"}),
     Query("overdue_invoices", "Overdue customer invoices", "posted customer invoices past their due date and unpaid",
@@ -299,6 +300,8 @@ def run_query(client: OdooClient, key: str, params: dict | None = None) -> LiveR
     domain = q.domain(client, params)
     rows, fields = client.search_read(q.model, domain, q.fields, params["limit"], q.order)
     total = client.count(q.model, domain)
+    if key == "low_stock":
+        rows.sort(key=lambda r: r.get("qty_available") or 0)
     return LiveResult(q, params, domain, total, _flatten(rows, fields))
 
 
