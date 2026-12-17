@@ -81,7 +81,12 @@ def main() -> None:
         print(f"Current MIN_SIMILARITY = {config.MIN_SIMILARITY}. A good threshold sits between the "
               f"highest out-of-scope score and the lowest in-scope score (if they separate).")
     else:
-        print(f"In-scope answered correctly with sources: {sum(r['correct'] for r in ins)}/{len(ins)} (target >= 12)")
+        styles = {q["id"]: q.get("style", "formal") for q in questions}
+        for style in ("formal", "casual"):
+            group = [r for r in ins if styles[r["id"]] == style]
+            if group:
+                print(f"In-scope ({style}) correct with sources: {sum(r['correct'] for r in group)}/{len(group)}")
+        print(f"In-scope total correct with sources:      {sum(r['correct'] for r in ins)}/{len(ins)} (target >= 80%)")
         print(f"Out-of-scope correctly refused:           {sum(r['correct'] for r in outs)}/{len(outs)}")
         gated = sum(1 for r in rows if r.get("reason") == "low_similarity")
         print(f"Refused by similarity gate (no LLM call): {gated}")

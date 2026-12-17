@@ -6,15 +6,15 @@ The rest of the code only calls `generate()` and `embed()`, so swapping provider
 
 from __future__ import annotations
 
-import os
+import json
 import random
 import time
-import tomllib
 from functools import lru_cache
 
 import numpy as np
 
 from . import config
+from .secret_store import get_secret
 
 
 class LLMError(Exception):
@@ -42,25 +42,10 @@ class ConfigError(LLMError):
 
 
 def get_api_key() -> str:
-    """Environment variable first, then Streamlit secrets, then the local secrets file."""
-    key = os.environ.get("GEMINI_API_KEY")
-    if key:
-        return key
-    try:
-        import streamlit as st
-
-        key = st.secrets.get("GEMINI_API_KEY")  # raises if no secrets file exists
-        if key:
-            return key
-    except Exception:
-        pass
-    secrets_file = config.ROOT / ".streamlit" / "secrets.toml"
-    if secrets_file.exists():
-        with secrets_file.open("rb") as fh:
-            key = tomllib.load(fh).get("GEMINI_API_KEY")
-        if key:
-            return key
-    raise ConfigError("GEMINI_API_KEY not found in env, Streamlit secrets or .streamlit/secrets.toml")
+    key = get_secret("GEMINI_API_KEY")
+    if not key:
+        raise ConfigError("GEMINI_API_KEY not found in env, Streamlit secrets or .streamlit/secrets.toml")
+    return key
 
 
 @lru_cache(maxsize=1)
@@ -116,6 +101,32 @@ def generate(system: str, prompt: str, retries: int = config.RETRIES_APP) -> str
         return resp.text or ""
 
     return _call_with_retry(call, retries).strip()
+
+
+def generate_json(system: str, prompt: str, retries: int = config.RETRIES_APP) -> dict:
+    """Like generate(), but asks for a JSON object and parses it."""
+    from google.genai import types
+
+    def call():
+        resp = _client().models.generate_content(
+            model=config.GENERATION_MODEL,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                system_instruction=system,
+                max_output_tokens=300,
+                response_mime_type="application/json",
+            ),
+        )
+        return resp.text or "{}"
+
+    raw = _call_with_retry(call, retries).strip()
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise LLMError(f"Model did not return valid JSON: {raw[:200]}") from exc
+    if not isinstance(data, dict):
+        raise LLMError("Model returned JSON that is not an object")
+    return data
 
 
 def _format_for_embedding(text: str, kind: str, title: str | None) -> str:

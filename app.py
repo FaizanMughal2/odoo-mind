@@ -8,7 +8,7 @@ import uuid
 import pandas as pd
 import streamlit as st
 
-from odoomind import config, impact, llm, rag
+from odoomind import config, impact, llm, odoo_live, rag
 from odoomind.retriever import Retriever
 
 log = logging.getLogger("odoomind")
@@ -94,10 +94,11 @@ def sidebar() -> str | None:
 
 # --- Chat -------------------------------------------------------------------
 
-def render_sources(sources: list[dict]) -> None:
+def render_sources(sources: list[dict], related: bool = False) -> None:
     if not sources:
         return
-    with st.expander(f"📚 Sources ({len(sources)})"):
+    label = f"🔎 Related pages ({len(sources)})" if related else f"📚 Sources ({len(sources)})"
+    with st.expander(label, expanded=related):
         for s in sources:
             where = s["section"] or s["title"]
             if s["source"].startswith("http"):
@@ -111,7 +112,7 @@ def render_message(msg: dict) -> None:
     with st.chat_message(msg["role"], avatar="🧑‍💼" if msg["role"] == "user" else "🧠"):
         st.markdown(msg["content"])
         if msg["role"] == "assistant":
-            render_sources(msg.get("sources", []))
+            render_sources(msg.get("sources", []), related=msg.get("refused", False))
             if not msg.get("error"):
                 st.feedback("thumbs", key=f"fb_{msg['id']}")
 
@@ -225,6 +226,84 @@ Assumptions:
         )
 
 
+# --- Live Odoo (demo) ---------------------------------------------------------
+
+@st.cache_resource(ttl=3600, show_spinner="Connecting to Odoo…")
+def get_odoo_client() -> odoo_live.OdooClient:
+    settings = odoo_live.load_settings()
+    if settings is None:
+        raise odoo_live.OdooError("not configured", "Live Odoo is not configured.")
+    return odoo_live.OdooClient(settings)
+
+
+def run_live(question: str, key: str | None = None, params: dict | None = None) -> None:
+    """Route (if needed), run one read-only query, summarise, and store the result for display."""
+    ss = st.session_state
+    try:
+        if key is None:
+            key, params = odoo_live.route(question)
+        if key is None:
+            ss.live = {"error": "I can only answer these read-only questions about your Odoo data: "
+                       + ", ".join(q.label.lower() for q in odoo_live.QUERIES.values())
+                       + ". I never create, change or delete anything."}
+            return
+        client = get_odoo_client()
+        result = odoo_live.run_query(client, key, params)
+        try:
+            result.summary = odoo_live.summarise(question, result)
+        except llm.LLMError as exc:
+            result.summary = f"*(AI summary unavailable: {exc.user_message})*"
+        ss.live = {"question": question, "result": result}
+        ss.questions_asked += 1
+    except odoo_live.OdooError as exc:
+        log.warning("Odoo error: %s", exc)
+        get_odoo_client.clear()
+        ss.live = {"error": f"⚠️ {exc.user_message}"}
+    except Exception:  # noqa: BLE001
+        log.exception("Live Odoo failure")
+        ss.live = {"error": "⚠️ Something went wrong while reading Odoo. Please try again."}
+
+
+def live_tab() -> None:
+    st.subheader("🔌 Ask your live Odoo data")
+    st.caption(
+        "Connected **read-only** to a demo Odoo database. OdooMind can only *read* a fixed set of "
+        "records. It never creates, edits or deletes anything, and the AI only sees the rows shown below."
+    )
+    if st.session_state.questions_asked >= config.MAX_QUESTIONS_PER_SESSION:
+        st.info("Session question limit reached. Thanks for trying OdooMind!")
+        return
+
+    st.markdown("**Quick questions**")
+    cols = st.columns(3)
+    for i, q in enumerate(odoo_live.QUERIES.values()):
+        if cols[i % 3].button(q.label, key=f"live_{q.key}", width="stretch"):
+            run_live(f"Show {q.label.lower()}", q.key, {})
+
+    with st.form("live_form", clear_on_submit=False, border=False):
+        question = st.text_input("Or ask in your own words",
+                                 placeholder="e.g. Which invoices of Deco Addict are overdue?",
+                                 max_chars=config.MAX_QUESTION_CHARS)
+        if st.form_submit_button("Ask Odoo") and question.strip():
+            run_live(question.strip())
+
+    live = st.session_state.get("live")
+    if not live:
+        return
+    if "error" in live:
+        st.warning(live["error"])
+        return
+    r: odoo_live.LiveResult = live["result"]
+    st.markdown(f"##### {r.query.label}: {r.total} record(s)")
+    st.markdown(r.summary)
+    if r.rows:
+        df = pd.DataFrame(r.rows).rename(columns=r.query.columns)
+        st.dataframe(df, hide_index=True, width="stretch")
+    with st.expander("🔍 How this was fetched (read-only)"):
+        st.markdown(f"Model `{r.query.model}`, method `search_read`, at most {r.params['limit']} rows.")
+        st.code(f"domain = {r.domain!r}", language="python")
+
+
 # --- Main -------------------------------------------------------------------
 
 def main() -> None:
@@ -241,10 +320,15 @@ def main() -> None:
                  "(`python scripts/build_index.py`).")
         st.stop()
 
-    chat, impact_t = st.tabs(["💬 Ask OdooMind", "📈 Impact"], key="main_tabs")
-    with impact_t:
+    live_enabled = odoo_live.load_settings() is not None  # feature flag: tab hidden without credentials
+    names = ["💬 Ask OdooMind", "📈 Impact"] + (["🔌 Live Odoo (demo)"] if live_enabled else [])
+    tabs = st.tabs(names, key="main_tabs")
+    with tabs[1]:
         impact_tab()
-    with chat:
+    if live_enabled:
+        with tabs[2]:
+            live_tab()
+    with tabs[0]:
         chat_tab(module, retriever)
 
 

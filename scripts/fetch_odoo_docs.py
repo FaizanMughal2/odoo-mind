@@ -41,6 +41,8 @@ PAGES: list[tuple[str, str]] = [
     ("sales", "sales/sales/products_prices/prices/discounts"),
     ("sales", "sales/sales/products_prices/returns"),
     ("sales", "sales/sales/products_prices/products/variants"),
+    ("sales", "sales/sales/products_prices/products/import"),
+    ("sales", "essentials/contacts"),
     # Purchase
     ("purchase", "inventory_and_mrp/purchase/manage_deals/rfq"),
     ("purchase", "inventory_and_mrp/purchase/manage_deals/manage"),
@@ -53,6 +55,8 @@ PAGES: list[tuple[str, str]] = [
     ("purchase", "inventory_and_mrp/purchase/advanced/analyze"),
     ("purchase", "inventory_and_mrp/purchase/advanced/purchase_dashboard"),
     # Inventory
+    ("inventory", "inventory_and_mrp/inventory/product_management/configure"),
+    ("inventory", "inventory_and_mrp/inventory/shipping_receiving/daily_operations"),
     ("inventory", "inventory_and_mrp/inventory/shipping_receiving/daily_operations/receipts_delivery_one_step"),
     ("inventory", "inventory_and_mrp/inventory/shipping_receiving/daily_operations/receipts_delivery_two_steps"),
     ("inventory", "inventory_and_mrp/inventory/shipping_receiving/daily_operations/receipts_three_steps"),
@@ -75,6 +79,7 @@ PAGES: list[tuple[str, str]] = [
     ("inventory", "inventory_and_mrp/inventory/product_management/configure/uom"),
     ("inventory", "inventory_and_mrp/inventory/inventory_valuation/landed_costs"),
     # Accounting
+    ("accounting", "finance/accounting"),
     ("accounting", "finance/accounting/customer_invoices"),
     ("accounting", "finance/accounting/customer_invoices/credit_notes"),
     ("accounting", "finance/accounting/customer_invoices/payment_terms"),

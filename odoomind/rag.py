@@ -30,13 +30,14 @@ Rules:
    for example **Sales > Orders > Quotations**. Keep answers under about 200 words.
 5. Company policy passages describe the sample company Acme Trading Pvt Ltd. When you use them,
    say that it is the company's policy.
-6. If the context is about the same topic as the question, answer from it, even if it does not
-   use the same words (for example, "match transactions with existing items" answers a question
-   about reconciling transactions with invoices). If it answers only part of the question, answer
-   that part and say clearly which part is not covered by the documentation.
-7. Reply with exactly {NO_ANSWER_TOKEN} and nothing else only when the context is unrelated to the
-   question, or when the question is not about Odoo or the company's procedures (weather, news,
-   general knowledge, jokes, coding help and so on).
+6. Users write short, casual questions ("how to create a product", "create delivery"). Read them
+   generously and answer from whatever the context says about that task. If the context explains
+   it indirectly, explain it that way. For example, if the passages show that delivery orders are
+   generated when a sales order is confirmed, say so and give those steps. Mention briefly any part
+   of the question the passages do not cover.
+7. Reply with exactly {NO_ANSWER_TOKEN} and nothing else ONLY when no passage is about the
+   question's task at all, or when the question is not about Odoo or the company's procedures
+   (weather, news, general knowledge, jokes, coding help and so on). When in doubt, answer.
 """
 
 
@@ -83,9 +84,16 @@ def _history_block(history: list[tuple[str, str]]) -> str:
     return "Earlier conversation (for resolving follow-up questions only, not a source):\n" + "\n\n".join(lines) + "\n\n"
 
 
+_FOLLOW_UP_RE = re.compile(
+    r"^(and|also|what about|how about|then)\b|\b(it|its|this|that|these|those|them|there|same)\b", re.I)
+
+
 def retrieval_query(question: str, history: list[tuple[str, str]]) -> str:
-    """Short follow-ups ("and how do I cancel it?") borrow the previous question for retrieval."""
-    if history and len(question.split()) <= 8:
+    """Follow-ups that refer back ("and how do I cancel it?") borrow the previous question for retrieval.
+
+    Short questions on a new topic ("how to create a product") are searched on their own.
+    """
+    if history and len(question.split()) <= 10 and _FOLLOW_UP_RE.search(question):
         return f"{history[-1][0]} {question}"
     return question
 
@@ -105,6 +113,17 @@ def _snippet(text: str, n: int = 220) -> str:
     return text if len(text) <= n else text[:n].rsplit(" ", 1)[0] + "…"
 
 
+def _related_sources(hits: list[Hit]) -> list[Source]:
+    seen, out = set(), []
+    for i, h in enumerate(hits, 1):
+        c = h.chunk
+        if c["source"] in seen:
+            continue
+        seen.add(c["source"])
+        out.append(Source(i, c["title"], c["section"], c["source"], c["module"], _snippet(c["text"]), h.score))
+    return out
+
+
 def answer(question: str, retriever: Retriever, module: str | None = None,
            history: list[tuple[str, str]] | None = None, top_k: int = config.TOP_K) -> Answer:
     """Full RAG pipeline. Raises llm.LLMError subclasses on provider errors."""
@@ -118,7 +137,14 @@ def answer(question: str, retriever: Retriever, module: str | None = None,
 
     text = llm.generate(SYSTEM_PROMPT, build_prompt(question, hits, history))
     if not text or (NO_ANSWER_TOKEN in text and len(text) < len(NO_ANSWER_TOKEN) + 40):
-        return Answer(NOT_FOUND_MESSAGE, refused=True, top_score=top_score, reason="model_no_answer")
+        # The search found related pages but the model could not answer from them:
+        # show those pages so the user still gets somewhere useful.
+        related = _related_sources(hits[:3])
+        msg = NOT_FOUND_MESSAGE
+        if related:
+            msg = ("I could not find a direct answer in the knowledge base, so I won't guess. "
+                   "These pages look related and may help:")
+        return Answer(msg, related, refused=True, top_score=top_score, reason="model_no_answer")
     text = text.replace(NO_ANSWER_TOKEN, "").strip()
 
     # Show the passages the model cited; fall back to all retrieved ones if it cited none.

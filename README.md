@@ -11,6 +11,7 @@ Built for the Pak Angels GenAI & Agentic AI Mid Hackathon (Cohort 12).
 - Honest refusals: off-topic or uncovered questions are declined instead of invented
 - A module filter, sample questions, 👍/👎 feedback and a per-session question limit
 - **Impact tab:** estimates hours and money saved per month, with the formula shown on screen
+- **Live Odoo tab (optional):** ask about real data ("overdue invoices", "late deliveries", "low stock") in a connected Odoo database, read-only
 
 ## Architecture
 
@@ -87,15 +88,27 @@ odoomind/ingest.py      load docs, chunk, embed, save index
 odoomind/retriever.py   load index, cosine search, module filter
 odoomind/rag.py         grounded prompt, citations, refusal logic
 odoomind/impact.py      time-saved calculator
+odoomind/odoo_live.py   read-only live Odoo queries (Live Odoo tab)
+odoomind/secret_store.py settings from env / Streamlit secrets
 scripts/                build_index.py, eval.py, fetch_odoo_docs.py
-data/odoo_docs/         74 Odoo 20.0 documentation pages (Markdown)
+data/odoo_docs/         79 Odoo 20.0 documentation pages (Markdown)
 data/sops/              10 fictional SOPs
 index/                  pre-built embeddings and chunk metadata
 ```
 
+## Live Odoo tab (optional)
+
+This tab answers questions about **live data** in an Odoo database, something a general chatbot cannot see. It appears only when Odoo credentials are set in the secrets (see `.streamlit/secrets.toml.example`).
+
+- **Read-only by design:** the client can call only `search_read`, `search_count` and `fields_get`. There is no code path that creates, writes or deletes records.
+- **No AI-written queries:** the LLM only chooses one of 9 predefined queries (open sales orders, quotations, late deliveries, receipts, low stock, overdue invoices, unpaid bills, open purchase orders, CRM pipeline) and fills in validated parameters (partner name, row limit, stock threshold). If the AI is unavailable, keyword matching takes over.
+- **Data minimisation:** only the listed fields are read, at most 50 rows, and only those rows are sent to the LLM for the summary. The raw table and the exact domain are shown for transparency.
+- **Protocols:** the JSON-2 API with an API key for Odoo 19+, and XML-RPC for older versions, chosen automatically.
+- Use a demo or test database and a user with read-only access rights. Odoo Online's *One App Free* and *Standard* plans don't include external API access.
+
 ## Data and attribution
 
-- **Odoo documentation:** 74 pages from the official [Odoo 20.0 documentation](https://www.odoo.com/documentation/20.0/) ([source repo](https://github.com/odoo/documentation)), © Odoo S.A., licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The pages were converted from RST to Markdown (images and layout directives removed). Each file keeps its original URL in its header. The converted pages are shared under the same license.
+- **Odoo documentation:** 79 pages from the official [Odoo 20.0 documentation](https://www.odoo.com/documentation/20.0/) ([source repo](https://github.com/odoo/documentation)), © Odoo S.A., licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The pages were converted from RST to Markdown (images and layout directives removed). Each file keeps its original URL in its header. The converted pages are shared under the same license.
 - **Company SOPs:** the SOPs in `data/sops/` are **fictional sample data** for an imaginary company, *Acme Trading Pvt Ltd*. They contain no real company data.
 
 ## Limitations
