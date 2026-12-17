@@ -1,0 +1,16 @@
+[theme]
+base = "light"
+primaryColor = "#714B67"          # Odoo-like plum
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F3F7"
+textColor = "#1F1F29"
+font = "sans serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+showErrorDetails = "none"
