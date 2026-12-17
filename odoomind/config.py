@@ -43,7 +43,7 @@ EMBED_BATCH_SIZE = 50      # texts per embed request during index build
 TOP_K = 5
 # If the best cosine similarity is below this, we refuse without calling the LLM.
 # Tuned with scripts/eval.py --retrieval-only (see README).
-MIN_SIMILARITY = 0.50
+MIN_SIMILARITY = 0.65  # eval 2026-12-18: in-scope min 0.701, out-of-scope max 0.592
 
 # --- App limits -------------------------------------------------------------
 MAX_QUESTIONS_PER_SESSION = 30

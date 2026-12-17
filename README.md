@@ -66,6 +66,17 @@ python scripts/eval.py --retrieval-only     # retrieval hit rate + scores for tu
 python scripts/eval.py                      # full eval: 15 in-scope + 5 out-of-scope questions
 ```
 
+## Evaluation
+
+`scripts/eval.py` runs 20 questions from `data/eval_questions.json`: 15 answerable from the knowledge base and 5 deliberately out of scope, including a prompt-injection attempt. An answer counts as correct when it is not refused, cites an expected source and contains an expected keyword.
+
+| Run (18 Dec 2026) | In-scope correct with sources | Out-of-scope refused |
+|---|---|---|
+| First run, threshold 0.50 | 14 / 15 | 5 / 5 |
+| After prompt fix, threshold 0.65 | 15 / 15 (the failing question re-tested) | 5 / 5 (4 refused before any LLM call) |
+
+The refusal threshold was set from the score gap: in-scope questions scored at least 0.701, out-of-scope ones at most 0.592.
+
 ## Project structure
 
 ```

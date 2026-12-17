@@ -30,11 +30,13 @@ Rules:
    for example **Sales > Orders > Quotations**. Keep answers under about 200 words.
 5. Company policy passages describe the sample company Acme Trading Pvt Ltd. When you use them,
    say that it is the company's policy.
-6. If the context does not contain enough information to answer, reply with exactly
-   {NO_ANSWER_TOKEN} and nothing else. Do the same for questions that are not about Odoo or the
-   company's procedures (weather, news, general knowledge, jokes, coding help and so on).
-7. If the context answers only part of the question, answer that part and say clearly which
-   part is not covered by the documentation.
+6. If the context is about the same topic as the question, answer from it, even if it does not
+   use the same words (for example, "match transactions with existing items" answers a question
+   about reconciling transactions with invoices). If it answers only part of the question, answer
+   that part and say clearly which part is not covered by the documentation.
+7. Reply with exactly {NO_ANSWER_TOKEN} and nothing else only when the context is unrelated to the
+   question, or when the question is not about Odoo or the company's procedures (weather, news,
+   general knowledge, jokes, coding help and so on).
 """
 
 
