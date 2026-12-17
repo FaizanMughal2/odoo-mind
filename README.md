@@ -11,7 +11,7 @@ Built for the Pak Angels GenAI & Agentic AI Mid Hackathon (Cohort 12).
 - Honest refusals: off-topic or uncovered questions are declined instead of invented
 - A module filter, sample questions, 👍/👎 feedback and a per-session question limit
 - **Impact tab:** estimates hours and money saved per month, with the formula shown on screen
-- **Live Odoo tab (optional):** ask about real data ("overdue invoices", "late deliveries", "low stock") in a connected Odoo database, read-only
+- **Live Odoo tab (optional):** an AI agent that writes and runs its own read-only queries against your Odoo database ("top 5 customers by sales", "overdue invoices")
 
 ## Architecture
 
@@ -88,7 +88,8 @@ odoomind/ingest.py      load docs, chunk, embed, save index
 odoomind/retriever.py   load index, cosine search, module filter
 odoomind/rag.py         grounded prompt, citations, refusal logic
 odoomind/impact.py      time-saved calculator
-odoomind/odoo_live.py   read-only live Odoo queries (Live Odoo tab)
+odoomind/odoo_live.py   read-only Odoo client (JSON-2 / XML-RPC)
+odoomind/odoo_agent.py  AI agent: picks models, writes, validates, repairs and runs queries
 odoomind/secret_store.py settings from env / Streamlit secrets
 scripts/                build_index.py, eval.py, fetch_odoo_docs.py
 data/odoo_docs/         79 Odoo 20.0 documentation pages (Markdown)
@@ -96,15 +97,19 @@ data/sops/              10 fictional SOPs
 index/                  pre-built embeddings and chunk metadata
 ```
 
-## Live Odoo tab (optional)
+## Live Odoo tab (optional): an AI agent over your data
 
-This tab answers questions about **live data** in an Odoo database, something a general chatbot cannot see. It appears only when Odoo credentials are set in the secrets (see `.streamlit/secrets.toml.example`).
+This tab answers questions about **live data** in an Odoo database, which a general chatbot cannot see. It appears only when Odoo credentials are set in the secrets (see `.streamlit/secrets.toml.example`). When the documentation has no answer, the chat tab also falls back to it.
 
-- **Read-only by design:** the client can call only `search_read`, `search_count` and `fields_get`. There is no code path that creates, writes or deletes records.
-- **No AI-written queries:** the LLM only chooses one of 9 predefined queries (open sales orders, quotations, late deliveries, receipts, low stock, overdue invoices, unpaid bills, open purchase orders, CRM pipeline) and fills in validated parameters (partner name, row limit, stock threshold). If the AI is unavailable, keyword matching takes over.
-- **Data minimisation:** only the listed fields are read, at most 50 rows, and only those rows are sent to the LLM for the summary. The raw table and the exact domain are shown for transparency.
-- **Protocols:** the JSON-2 API with an API key for Odoo 19+, and XML-RPC for older versions, chosen automatically.
-- Use a demo or test database and a user with read-only access rights. Odoo Online's *One App Free* and *Standard* plans don't include external API access.
+How the agent works ([`odoomind/odoo_agent.py`](odoomind/odoo_agent.py)):
+1. **Pick models:** the LLM chooses which allow-listed models are needed (sales, purchase, inventory, accounting, CRM, contacts, products).
+2. **Read schema:** it reads their real fields from the live database (`fields_get`), so it adapts to each database and Odoo version.
+3. **Plan:** it writes its own query: model, domain, fields, order, limit, and optional group-by and sums.
+4. **Validate:** the code checks the plan: allowed models only, fields that exist, safe operators, plain values, bounded limits, and no sensitive fields (passwords, tokens, bank accounts).
+5. **Execute and repair:** read-only `search_read` / `search_count`. If validation or Odoo fails, the error goes back to the LLM to fix the plan (up to 3 attempts).
+6. **Summarise:** only the returned rows (at most 50) go to the LLM. The table, the agent's steps and the exact query are shown.
+
+Safety: the client can call only `search_read`, `search_count` and `fields_get`, so there is no code path that writes. Requests to create, change or delete records are refused. HR, users and settings are not on the allow-list. Use a demo database and a user with read-only rights. Odoo Online's *One App Free* and *Standard* plans don't include external API access. Both Odoo 19+ (JSON-2 API) and older versions (XML-RPC) are supported.
 
 ## Data and attribution
 

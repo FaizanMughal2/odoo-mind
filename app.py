@@ -8,7 +8,7 @@ import uuid
 import pandas as pd
 import streamlit as st
 
-from odoomind import config, impact, llm, odoo_live, rag
+from odoomind import config, impact, llm, odoo_agent, odoo_live, rag
 from odoomind.retriever import Retriever
 
 log = logging.getLogger("odoomind")
@@ -136,7 +136,7 @@ def ask(question: str, module: str | None, retriever: Retriever) -> dict:
         ans = rag.answer(question, retriever, module=module, history=history_pairs())
         if ans.refused and odoo_live.load_settings() is not None:
             live = live_lookup(question)  # maybe it is a question about live data
-            if live:
+            if live and "summary" in live:
                 msg.update(content=live["summary"], live=live)
                 return msg
         msg["content"] = ans.text
@@ -236,6 +236,16 @@ Assumptions:
 
 # --- Live Odoo (demo) ---------------------------------------------------------
 
+LIVE_EXAMPLES = [
+    "How many sales orders were created today?",
+    "Top 5 customers by total sales",
+    "Which customer invoices are overdue?",
+    "Which products have less than 10 units on hand?",
+    "Show late deliveries",
+    "Unpaid vendor bills grouped by vendor",
+]
+
+
 @st.cache_resource(ttl=3600, show_spinner="Connecting to Odoo…")
 def get_odoo_client() -> odoo_live.OdooClient:
     settings = odoo_live.load_settings()
@@ -244,100 +254,84 @@ def get_odoo_client() -> odoo_live.OdooClient:
     return odoo_live.OdooClient(settings)
 
 
-def live_lookup(question: str) -> dict | None:
-    """Answer from live Odoo data if the question matches a read-only query, else None."""
+def agent_answer(question: str) -> dict:
+    """Run the Odoo agent. Always returns a dict: {"summary", ...} on success or {"error"}."""
     try:
-        key, params = odoo_live.route(question)
-        if key is None:
-            return None
-        result = odoo_live.run_query(get_odoo_client(), key, params)
-        try:
-            summary = odoo_live.summarise(question, result)
-        except llm.LLMError as exc:
-            summary = f"*(AI summary unavailable: {exc.user_message})*"
+        r = odoo_agent.answer(get_odoo_client(), question)
+    except odoo_agent.AgentError as exc:
+        return {"error": exc.user_message, "not_data": True}
     except odoo_live.OdooError as exc:
         log.warning("Odoo error: %s", exc)
         get_odoo_client.clear()
-        return None
-    return {"summary": f"🔌 **From your live Odoo data:** {result.query.label}, {result.total} record(s)\n\n{summary}",
-            "rows": result.rows, "columns": result.query.columns, "model": result.query.model,
-            "domain": repr(result.domain), "limit": result.params["limit"]}
+        return {"error": f"⚠️ {exc.user_message}"}
+    except llm.LLMError as exc:
+        return {"error": f"⚠️ {exc.user_message}"}
+    except Exception:  # noqa: BLE001
+        log.exception("Odoo agent failure")
+        return {"error": "⚠️ Something went wrong while reading Odoo. Please try again."}
+    return {
+        "summary": f"🔌 **From your live Odoo data** ({r.total} matching record(s))\n\n{r.summary}",
+        "rows": r.rows, "columns": r.columns, "model": r.model, "plan": r.plan, "steps": r.steps,
+    }
+
+
+def live_lookup(question: str) -> dict | None:
+    """Used by the chat tab when the docs have no answer: live data result, or None."""
+    res = agent_answer(question)
+    return None if "error" in res and res.get("not_data") else res
 
 
 def render_live(live: dict) -> None:
+    if "error" in live:
+        st.warning(live["error"])
+        return
     if live["rows"]:
         st.dataframe(pd.DataFrame(live["rows"]).rename(columns=live["columns"]), hide_index=True, width="stretch")
-    with st.expander("🔍 How this was fetched (read-only)"):
-        st.markdown(f"Model `{live['model']}`, method `search_read`, at most {live['limit']} rows.")
-        st.code(f"domain = {live['domain']}", language="python")
-
-
-def run_live(question: str, key: str | None = None, params: dict | None = None) -> None:
-    """Route (if needed), run one read-only query, summarise, and store the result for display."""
-    ss = st.session_state
-    try:
-        if key is None:
-            key, params = odoo_live.route(question)
-        if key is None:
-            ss.live = {"error": "I can only answer these read-only questions about your Odoo data: "
-                       + ", ".join(q.label.lower() for q in odoo_live.QUERIES.values())
-                       + ". I never create, change or delete anything."}
-            return
-        client = get_odoo_client()
-        result = odoo_live.run_query(client, key, params)
-        try:
-            result.summary = odoo_live.summarise(question, result)
-        except llm.LLMError as exc:
-            result.summary = f"*(AI summary unavailable: {exc.user_message})*"
-        ss.live = {"question": question, "result": result}
-        ss.questions_asked += 1
-    except odoo_live.OdooError as exc:
-        log.warning("Odoo error: %s", exc)
-        get_odoo_client.clear()
-        ss.live = {"error": f"⚠️ {exc.user_message}"}
-    except Exception:  # noqa: BLE001
-        log.exception("Live Odoo failure")
-        ss.live = {"error": "⚠️ Something went wrong while reading Odoo. Please try again."}
+    with st.expander("🤖 How the agent got this (read-only)"):
+        for step in live["steps"]:
+            st.markdown(f"- {step}")
+        p = live["plan"]
+        st.markdown(f"**Query the AI wrote** ({p['explain']}):")
+        st.code(f"model    = {p['model']!r}\ndomain   = {p['domain']!r}\nfields   = {p['fields']!r}\n"
+                f"order    = {p['order']!r}\nlimit    = {p['limit']}\ngroup_by = {p['group_by']!r}\n"
+                f"sum      = {p['sum']!r}", language="python")
 
 
 def live_tab() -> None:
     st.subheader("🔌 Ask your live Odoo data")
     st.caption(
-        "Connected **read-only** to a demo Odoo database. OdooMind can only *read* a fixed set of "
-        "records. It never creates, edits or deletes anything, and the AI only sees the rows shown below."
+        "An AI agent reads your Odoo database to answer. It picks the right models, reads their fields, "
+        "writes its own query and fixes it if Odoo returns an error. Access is **read-only**: it can never "
+        "create, edit or delete records, and HR, users and settings are off-limits."
     )
     if st.session_state.questions_asked >= config.MAX_QUESTIONS_PER_SESSION:
         st.info("Session question limit reached. Thanks for trying OdooMind!")
         return
 
-    st.markdown("**Quick questions**")
+    question = None
+    st.markdown("**Try an example**")
     cols = st.columns(3)
-    for i, q in enumerate(odoo_live.QUERIES.values()):
-        if cols[i % 3].button(q.label, key=f"live_{q.key}", width="stretch"):
-            run_live(f"Show {q.label.lower()}", q.key, {})
+    for i, q in enumerate(LIVE_EXAMPLES):
+        if cols[i % 3].button(q, key=f"live_ex_{i}", width="stretch"):
+            question = q
+    with st.form("live_form", border=False):
+        typed = st.text_input("Or ask anything about your data",
+                              placeholder="e.g. Total invoiced amount per customer this year",
+                              max_chars=config.MAX_QUESTION_CHARS)
+        if st.form_submit_button("Ask Odoo") and typed.strip():
+            question = typed.strip()
 
-    with st.form("live_form", clear_on_submit=False, border=False):
-        question = st.text_input("Or ask in your own words",
-                                 placeholder="e.g. Which invoices of Deco Addict are overdue?",
-                                 max_chars=config.MAX_QUESTION_CHARS)
-        if st.form_submit_button("Ask Odoo") and question.strip():
-            run_live(question.strip())
+    if question:
+        with st.spinner("The agent is querying Odoo…"):
+            st.session_state.live = {"question": question, **agent_answer(question)}
+        st.session_state.questions_asked += 1
 
     live = st.session_state.get("live")
-    if not live:
-        return
-    if "error" in live:
-        st.warning(live["error"])
-        return
-    r: odoo_live.LiveResult = live["result"]
-    st.markdown(f"##### {r.query.label}: {r.total} record(s)")
-    st.markdown(r.summary)
-    if r.rows:
-        df = pd.DataFrame(r.rows).rename(columns=r.query.columns)
-        st.dataframe(df, hide_index=True, width="stretch")
-    with st.expander("🔍 How this was fetched (read-only)"):
-        st.markdown(f"Model `{r.query.model}`, method `search_read`, at most {r.params['limit']} rows.")
-        st.code(f"domain = {r.domain!r}", language="python")
+    if live:
+        st.markdown(f"**Q:** {live['question']}")
+        if "summary" in live:
+            st.markdown(live["summary"])
+        render_live(live)
 
 
 # --- Main -------------------------------------------------------------------
