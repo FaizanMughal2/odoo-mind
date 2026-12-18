@@ -270,7 +270,9 @@ def agent_answer(question: str) -> dict:
         log.exception("Odoo agent failure")
         return {"error": "⚠️ Something went wrong while reading Odoo. Please try again."}
     return {
-        "summary": f"🔌 **From your live Odoo data** ({r.total} matching record(s))\n\n{r.summary}",
+        "summary": f"🔌 **From your live Odoo data** "
+                   + (f"({len(r.rows)} group(s) from {r.total} record(s))" if r.plan["group_by"] or r.plan["sum"]
+                      else f"({r.total} matching record(s))") + f"\n\n{r.summary}",
         "rows": r.rows, "columns": r.columns, "model": r.model, "plan": r.plan, "steps": r.steps,
     }
 

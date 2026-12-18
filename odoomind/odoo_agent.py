@@ -280,7 +280,7 @@ def execute(client: OdooClient, plan: dict) -> tuple[int, list[dict], dict[str, 
         ordered = sorted(groups.items(), key=lambda kv: kv[1][key], reverse=True)[: plan["limit"]]
         out = [{(gb or "group"): k, **{s: round(v[s], 2) for s in sums}, "count": v["count"]} for k, v in ordered]
         cols = {(gb or "group"): labels.get(gb, gb) if gb else "Group", "count": "Records",
-                **{s: f"Total {labels[s]}" for s in sums}}
+                **{s: labels[s] if labels[s].lower().startswith("total") else f"Total {labels[s]}" for s in sums}}
         if len(rows) >= AGG_MAX_ROWS:
             plan["explain"] += f" (totals cover the first {AGG_MAX_ROWS} records)"
         return total, out, cols
