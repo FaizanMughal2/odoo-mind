@@ -3,6 +3,134 @@
  "dimension": 768,
  "chunks": [
   {
+   "id": "accounting__accounting#0",
+   "title": "Accounting and Invoicing",
+   "section": "Accounting and Invoicing",
+   "source": "https://www.odoo.com/documentation/20.0/applications/finance/accounting.html",
+   "module": "accounting",
+   "text": "Odoo Invoicing is a standalone app designed to create invoices, send them to customers, and manage\npayments. It also handles flows involving vendor bills. On the other hand, the Accounting app is a\ncomprehensive accounting solution that allows the same actions and includes additional features such\nas standard financial reports, bank reconciliation, budgets, asset management, and more.\n\n**See also:**\n[Odoo Tutorials: Accounting](https://www.odoo.com/slides/accounting-19)"
+  },
+  {
+   "id": "accounting__accounting#1",
+   "title": "Accounting and Invoicing",
+   "section": "Accounting and Invoicing > Double-entry bookkeeping",
+   "source": "https://www.odoo.com/documentation/20.0/applications/finance/accounting.html",
+   "module": "accounting",
+   "text": "Odoo automatically creates all the underlying journal entries for all accounting transactions (e.g.,\ncustomer invoices, vendor bills, point-of-sales orders, expenses, inventory valuations, etc.).\n\nOdoo uses the double-entry bookkeeping system, whereby every entry needs a corresponding and\nopposite counterpart in a different account, with one account debited and the other credited.\nIt ensures that all transactions are recorded accurately and consistently and that the accounts\nalways balance.\n\n**See also:**\nAccounting Cheat Sheet\n\n**Accrual and cash basis**\n\nBoth accrual and cash basis accounting are supported in Odoo. This allows reporting income and\nexpense either when the transaction occurs (accrual basis) or when the payment is made or received\n(cash basis).\n\n**See also:**\nCash basis"
+  },
+  {
+   "id": "accounting__accounting#2",
+   "title": "Accounting and Invoicing",
+   "section": "Accounting and Invoicing > Multi-company",
+   "source": "https://www.odoo.com/documentation/20.0/applications/finance/accounting.html",
+   "module": "accounting",
+   "text": "Multiple companies can be managed within the same\ndatabase. Each company has its own chart of accounts, but accounts can be shared, which is useful when viewing consolidation reports. Users can view\nrecords and reports from multiple companies simultaneously but can only work on a single company's\naccounting at a time.\n\n**See also:**\n  - Multi-company\n  - Inter-company transactions\n\n**Multi-currency environment**\n\nA multi-currency environment with an automated\nexchange rate to ease international transactions is available in Odoo. Every transaction is recorded\nin the company's default currency; for transactions occurring in another currency, Odoo stores both\nthe value in the company's currency and the transactions' currency value. Odoo generates currency\ngains and losses after reconciling the journal items.\n\n**See also:**\nManage a bank in a foreign currency"
+  },
+  {
+   "id": "accounting__accounting#3",
+   "title": "Accounting and Invoicing",
+   "section": "Accounting and Invoicing > Branches",
+   "source": "https://www.odoo.com/documentation/20.0/applications/finance/accounting.html",
+   "module": "accounting",
+   "text": "Parent companies and their branches can be managed within a single database, operating under shared\naccounting and reporting rules, including the following:\n\n- The parent company’s chart of accounts,\nmain currency, and taxes\napply to all branches.\n- Branches can manage their own dedicated journals and related records.\n- The parent company manages a common fiscal period, so\nits lock and closing dates apply across all\nbranches. However, branches may set earlier lock dates if needed.\n- The parent company can access all reports, invoices, bills, etc., from its branches,\nwhile each branch can only view its own data.\n\n**Note:**\nThe Fiscal localization package is set on the parent company.\n\n**Warning:**\nAdding a branch to a company enables multi-company functions.\n\nFor more information, refer to [Odoo's pricing page](https://www.odoo.com/pricing-plan) or\ncontact your Odoo account manager."
+  },
+  {
+   "id": "accounting__accounting#4",
+   "title": "Accounting and Invoicing",
+   "section": "Accounting and Invoicing > Branches > Reporting",
+   "source": "https://www.odoo.com/documentation/20.0/applications/finance/accounting.html",
+   "module": "accounting",
+   "text": "The parent company consolidates accounting operations from all branches, providing a centralized\nview of financial reports, such as profit and loss or balance sheets.\n\n**VAT**\n\nEach company and branch must be configured with its own legal information, including a VAT number\nwhen applicable. Depending on the structure, branches may share the parent company's VAT number or\nhave their own, resulting in a common or separate VAT return.\n\nThis flexible setup allows users to generate individual reports and tax returns for each entity if\nneeded."
+  },
+  {
+   "id": "accounting__accounting#5",
+   "title": "Accounting and Invoicing",
+   "section": "Accounting and Invoicing > International standards",
+   "source": "https://www.odoo.com/documentation/20.0/applications/finance/accounting.html",
+   "module": "accounting",
+   "text": "Odoo Accounting supports over 100 countries and provides standardized features and mechanisms\napplicable across all regions. Country-specific modules are included to comply with local accounting\nregulations. Fiscal localizations handle regional requirements, such\nas charts of accounts, taxes, or any other legal obligations.\n\n**Accounts receivable and payable**\n\nBy default, one account is designated for accounts receivable entries and another for accounts\npayable entries. As transactions are linked to **contacts**, it is possible to run a report per\ncustomer, vendor, or supplier.\n\nThe **Partner Ledger** report displays the balance of customers and suppliers. To access it, go to\n**Accounting > Reporting > Partner Ledger**."
+  },
+  {
+   "id": "accounting__accounting#6",
+   "title": "Accounting and Invoicing",
+   "section": "Accounting and Invoicing > Reporting",
+   "source": "https://www.odoo.com/documentation/20.0/applications/finance/accounting.html",
+   "module": "accounting",
+   "text": "The following financial reports are available and updated in\nreal-time:\n\n+-----------------------------------------------+\n|               Financial reports               |\n+============+==================================+\n| Statement  | Balance sheet                    |\n|            +----------------------------------+\n|            | Profit and loss                  |\n|            +----------------------------------+\n|            | Cash flow statement              |\n|            +----------------------------------+\n|            | Executive summary                |\n|            +----------------------------------+\n|            | Tax return                       |\n|            +----------------------------------+\n|            | EC sales list                    |\n+------------+----------------------------------+\n| Audit      | General ledger"
+  },
+  {
+   "id": "accounting__accounting#7",
+   "title": "Accounting and Invoicing",
+   "section": "Accounting and Invoicing > Reporting",
+   "source": "https://www.odoo.com/documentation/20.0/applications/finance/accounting.html",
+   "module": "accounting",
+   "text": "                  |\n+------------+----------------------------------+\n| Audit      | General ledger\n\n|\n|            +----------------------------------+\n|            | Trial balance                    |\n|            +----------------------------------+\n|            | Journal audit                    |\n|            +----------------------------------+\n|            | Intrastat report                 |\n|            +----------------------------------+\n|            | Check register                   |\n+------------+----------------------------------+\n| Partner    | Partner ledger                   |\n|            +----------------------------------+\n|            | Aged receivable                  |\n|            +----------------------------------+\n|            | Aged payable                     |\n+------------+----------------------------------+\n| Management | Invoice analysis"
+  },
+  {
+   "id": "accounting__accounting#8",
+   "title": "Accounting and Invoicing",
+   "section": "Accounting and Invoicing > Reporting",
+   "source": "https://www.odoo.com/documentation/20.0/applications/finance/accounting.html",
+   "module": "accounting",
+   "text": "                |\n+------------+----------------------------------+\n| Management | Invoice analysis\n\n|\n|            +----------------------------------+\n|            | Analytic report                  |\n|            +----------------------------------+\n|            | Audit trail                      |\n|            +----------------------------------+\n|            | Budget report                    |\n|            +----------------------------------+\n|            | Unrealized currency gains/losses |\n|            +----------------------------------+\n|            | Deferred revenue                 |\n|            +----------------------------------+\n|            | Deferred expense                 |\n|            +----------------------------------+\n|            | Depreciation schedule            |\n|            +----------------------------------+\n|            | Disallowed expenses"
+  },
+  {
+   "id": "accounting__accounting#9",
+   "title": "Accounting and Invoicing",
+   "section": "Accounting and Invoicing > Reporting",
+   "source": "https://www.odoo.com/documentation/20.0/applications/finance/accounting.html",
+   "module": "accounting",
+   "text": "           |\n|            +----------------------------------+\n|            | Disallowed expenses\n\n|\n|            +----------------------------------+\n|            | Loans analysis                   |\n|            +----------------------------------+\n|            | Product margins                  |\n|            +----------------------------------+\n|            | 1099 report                      |\n+------------+----------------------------------+\n\n**Tip:**\nCreate and customize reports with Odoo's report engine."
+  },
+  {
+   "id": "accounting__accounting#10",
+   "title": "Accounting and Invoicing",
+   "section": "Accounting and Invoicing > Reporting > Tax return",
+   "source": "https://www.odoo.com/documentation/20.0/applications/finance/accounting.html",
+   "module": "accounting",
+   "text": "In the Tax return, Odoo computes all accounting transactions\nfor the specific tax period and uses these totals to calculate the tax obligation.\n\n**Note:**\nDepending on the country's localization, an XML version of the tax report can be generated to be\nuploaded to the VAT platform of the relevant taxation authority.\n\n**Bank synchronization**\n\nThe bank synchronization system directly connects with banking institutions to automatically\nimport all transactions into the database. It gives an overview of the cash flow without logging\ninto an online banking system or waiting for paper bank statements.\n\n**See also:**\nBank synchronization"
+  },
+  {
+   "id": "accounting__accounting#11",
+   "title": "Accounting and Invoicing",
+   "section": "Accounting and Invoicing > Inventory valuation",
+   "source": "https://www.odoo.com/documentation/20.0/applications/finance/accounting.html",
+   "module": "accounting",
+   "text": "Both periodic (manual) and perpetual (automated) inventory valuations are supported in Odoo. The\navailable methods are Standard Price, Average Cost (AVCO), and First In First Out (FIFO).\n\n**See also:**\nInventory valuation\nCheat sheet\n\n**Retained earnings**\n\nRetained earnings are the portion of income retained by a business. Odoo calculates current year\nearnings in real-time, so no year-end journal or rollover is required. The profit\nand loss balance is automatically reported on the balance sheet report.\n\n**See also:**\nAccounting Cheat Sheet"
+  },
+  {
+   "id": "accounting__accounting#12",
+   "title": "Accounting and Invoicing",
+   "section": "Accounting and Invoicing > Fiduciaries",
+   "source": "https://www.odoo.com/documentation/20.0/applications/finance/accounting.html",
+   "module": "accounting",
+   "text": "The **Accounting Firms** mode can be activated by going to **Accounting > Configuration > Settings**. When enabled:\n\n- The document's sequence becomes editable on all documents;\n- The **Total (tax incl.)** field appears to speed up and control the encoding by automating\nline creation with the right account and tax;\n- **Invoice Date** and **Bill Date** are pre-filled when encoding a transaction.\n- A **Quick encoding** option is available for customer invoices and vendor bills.\n\n**Share invoices with external accountants**\n\nOdoo offers multiple ways to share invoices and bills with an external accountant, including\nthe abilities to grant access rights to your database,\nto automatically send copies of a journal's invoices or bills to a\nspecified email address, and to download ZIP files containing all invoices\nand all bills."
+  },
+  {
+   "id": "accounting__accounting#13",
+   "title": "Accounting and Invoicing",
+   "section": "Accounting and Invoicing > Share invoices with external accountants > Accountant access rights",
+   "source": "https://www.odoo.com/documentation/20.0/applications/finance/accounting.html",
+   "module": "accounting",
+   "text": "To grant access to the company's accountant, add the accountant as a new user and configure the appropriate access rights in the **Accounting** section to enable access to the\ncompany's financial data:\n\n- **Accounting**: Select **Administrator**.\n- **Bank**: Allow bank account validation.\n\nFor a multi-company environment, set the appropriate access."
+  },
+  {
+   "id": "accounting__accounting#14",
+   "title": "Accounting and Invoicing",
+   "section": "Accounting and Invoicing > Share invoices with external accountants > Send copies of a journal's invoices or bills",
+   "source": "https://www.odoo.com/documentation/20.0/applications/finance/accounting.html",
+   "module": "accounting",
+   "text": "Sales and purchase type journals can be used to send all of their invoices and bills to external\nemail addresses. These records are sent in XML format.\n\nTo configure a journal to automatically send its records to a specified email address, follow these\nsteps:\n\n1. Navigate to **Accounting > Configuration > Journals**.\n1. Open the desired journal.\n1. In the **Advanced Settings** tab, enter an email address in the **Send Copy To**\nfield.\n\n**Note:**\nMultiple email addresses can be entered. Separate them with `;` without a space (i.e.:\n`sample1@example.com;sample2@example.com`)."
+  },
+  {
+   "id": "accounting__accounting#15",
+   "title": "Accounting and Invoicing",
+   "section": "Accounting and Invoicing > Share invoices with external accountants > ZIP file export",
+   "source": "https://www.odoo.com/documentation/20.0/applications/finance/accounting.html",
+   "module": "accounting",
+   "text": "Groups of invoices and bills can be exported in ZIP files. To export invoices or bills in ZIP files,\nfollow these steps:\n\n1. Navigate to **Accounting > Customers > Invoices** or **Accounting > Vendors > Bills**.\n1. Select the invoices or bills to be included in the ZIP file.\n1. Click **Print** menu, and click **Export ZIP**.\n\nOnce the ZIP file is exported, it can be sent to an external accountant to provide them with all the\ninformation of your invoices and bills."
+  },
+  {
    "id": "accounting__batch#0",
    "title": "Batch payments",
    "section": "Batch payments",
@@ -3075,6 +3203,94 @@
    "text": "In list view, a win/loss report displays all opportunities on a single page. This view is useful for\nbeing able to see the details of opportunities while still having them grouped according to the\nchosen search filters and groupings.\n\nBy default, the **Opportunity**, **Contact Name**, **Email**,\n**Salesperson**, **Expected Revenue**, and **Stage** columns are visible in\nthis view. To add more columns to the list, click the icon in the\ntop-right of the page. Select options from the resulting drop-down menu.\n\n**See also:**\n  - Convert\n  - Send quotes\n  - Lost opportunities"
   },
   {
+   "id": "inventory__configure#0",
+   "title": "Configure product",
+   "section": "Configure product",
+   "source": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/product_management/configure.html",
+   "module": "inventory",
+   "text": "A group of products in Odoo can be further defined using:\n\n- Units of measure (UoM): a standard quantity for specifying product amounts\n(e.g., meters, yards, kilograms). Enables automatic conversion between measurement systems in\nOdoo, such as centimeters to feet.\n\n- *Ex: Purchasing fabric measured in meters but receiving it in yards from a vendor.*\n\n- Package: A physical container used to group products together, regardless of\nwhether they are the same or different.\n\n- *Ex: A box containing assorted items for delivery, or a storage box of two hundred buttons on a\nshelf.*\n\n- Packaging: groups the *same* products together to receive or sell them in\nspecified quantities.\n\n- *Ex: Cans of soda sold in packs of six, twelve, or twenty-four.*"
+  },
+  {
+   "id": "inventory__configure#1",
+   "title": "Configure product",
+   "section": "Configure product > Comparison",
+   "source": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/product_management/configure.html",
+   "module": "inventory",
+   "text": "This table provides a detailed comparison of units of measure, packages, and packaging to help\nbusinesses evaluate which best suits their requirements."
+  },
+  {
+   "id": "inventory__configure#2",
+   "title": "Configure product",
+   "section": "Configure product > Comparison",
+   "source": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/product_management/configure.html",
+   "module": "inventory",
+   "text": "measure, packages, and packaging to help\nbusinesses evaluate which best suits their requirements.\n\n* - Feature\n  - Unit of measure\n  - Packages\n  - Packaging\n  * - Purpose\n  - Standardized measurement for product units (e.g., cm, lb, L)\n  - Tracks the specific physical container and its contents\n  - Groups a fixed number of items together for easier management (e.g., packs of 6, 12 or 24)\n  * - Product uniformity\n  - Defined per product; saved as one |UoM| in the database\n  - Allows mixed products\n  - Same products only\n  * - Flexible\n  - Converts between vendor/customer |UoMs| and database |UoM|\n  - Items can be added or removed from the container\n  - Quantities are fixed (e.g., always packs of 6, 12 or 24)\n  * - Complexity\n  - Simplest for unit conversions\n  - More complex due to container-level inventory tracking\n  - Simpler; suitable for uniform product groupings\n  * - Inventory"
+  },
+  {
+   "id": "inventory__configure#3",
+   "title": "Configure product",
+   "section": "Configure product > Comparison",
+   "source": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/product_management/configure.html",
+   "module": "inventory",
+   "text": "inventory tracking\n  - Simpler; suitable for uniform product groupings\n  * - Inventory\n\ntracking\n  - Tracks product quantities within the warehouse in the specific |UoM| defined in the product\nform\n  - Tracks package location and contents within the warehouse\n  - Tracks grouped quantities but not individual items' locations\n  * - Smooth barcode operations\n  - Not available\n  - Requires scanning both the package and individual items for reception. (even if there are 30\nitems in a package). Can enable the Move Entire Packages feature to update the package's contained\nitems' locations, when moving the package\n  - Scanning a packaging barcode automatically records all included units. (e.g."
+  },
+  {
+   "id": "inventory__configure#4",
+   "title": "Configure product",
+   "section": "Configure product > Comparison",
+   "source": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/product_management/configure.html",
+   "module": "inventory",
+   "text": "moving the package\n  - Scanning a packaging barcode automatically records all included units. (e.g.\n\n1 pack = 12\nunits)\n  * - Product lookup\n  - Not available\n  - Scanning a product's barcode identifies its typical storage location in the Odoo database\n  - Barcode identifies grouped quantity, not storage location\n  * - Unique barcodes\n  - Not available\n  - Unique barcodes for individual packages (e.g."
+  },
+  {
+   "id": "inventory__configure#5",
+   "title": "Configure product",
+   "section": "Configure product > Comparison",
+   "source": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/product_management/configure.html",
+   "module": "inventory",
+   "text": "location\n  * - Unique barcodes\n  - Not available\n  - Unique barcodes for individual packages (e.g.\n\nPallet #12)\n  - Barcodes set at the packaging type level (e.g. for a pack of 6)\n  * - Reusability\n  - Not applicable\n  - Can be disposable or reusable, configured via the Package Use field\n  - Disposable only\n  * - Container weight\n  - Not applicable\n  - Weight of the container itself is included in the *Shipping Weight* field of a package\n(**Inventory app > Products > Packages**)\n  - Weight of the container is defined in the *Package Type* settings\n  * - Lot/serial number tracking\n  - Requires manual adjustments to track |UoMs| via lots (See use case for details)\n  - Applies only to contained products\n  - Applies to both contained products and the container\n  * - Custom routes\n  - Cannot be set\n  - Cannot be set\n  - Routes can define specific warehouse paths for a particular packaging\n\nbe set\n  - Cannot be set\n  - Routes can define specific warehouse paths for a particular packaging\n\ntype"
+  },
+  {
+   "id": "inventory__configure#6",
+   "title": "Configure product",
+   "section": "Configure product > Use cases",
+   "source": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/product_management/configure.html",
+   "module": "inventory",
+   "text": "After comparing the various features, consider how these businesses, with various inventory\nmanagement and logistics workflows, came to their decision."
+  },
+  {
+   "id": "inventory__configure#7",
+   "title": "Configure product",
+   "section": "Configure product > Use cases > Pallets of items using packaging",
+   "source": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/product_management/configure.html",
+   "module": "inventory",
+   "text": "A warehouse receives shipments of soap organized on physical pallets, each containing 96 bars. These\npallets are used for internal transfers and are also sold as standalone units. For logistical\npurposes, the pallet's weight must be included in the total shipping weight for certain deliveries.\nAdditionally, the pallet requires a barcode to facilitate tracking, and the number of individual\nbars of soap must be included in the stock count when the pallet is received.\n\nAfter evaluating various options, *product packaging* was the most suitable solution. Packaging\nenables assigning a barcode to a pallet, identifying it as a \"pallet type\" containing 96 soap bars.\nThis barcode streamlines operations by automatically registering the grouped quantity. Key\ndistinctions include:"
+  },
+  {
+   "id": "inventory__configure#8",
+   "title": "Configure product",
+   "section": "Configure product > Use cases > Pallets of items using packaging",
+   "source": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/product_management/configure.html",
+   "module": "inventory",
+   "text": "Key\ndistinctions include:\n\n- **Warehouse tracking limitations**: Odoo tracks only the total quantity, not the number of\npackagings. For instance, if a pallet with 12 and 24 quantities is received, Odoo records 36\nquantities, not the pallet details.\n- **Packaging barcodes are type-specific, not unique**: Barcodes represent packaging types (e.g.,\n\"pallet of 96 soap bars\") but do not uniquely identify individual pallets, such as Pallet #1 or\nPallet #2."
+  },
+  {
+   "id": "inventory__configure#9",
+   "title": "Configure product",
+   "section": "Configure product > Use cases > Capture product information using barcode",
+   "source": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/product_management/configure.html",
+   "module": "inventory",
+   "text": "An Odoo user expects the **Barcode** app to display the typical storage location of a product by\nscanning a barcode for a container.\n\n*Packages* was the most suitable. When the appropriate setting is enabled, scanning a package barcode displays its contents in\nthe **Barcode** app.\n\nPackages represent physical containers, enabling detailed tracking of the items they hold.\nScanning a package provides visibility into its contents and facilitates operations, like inventory\nmoves."
+  },
+  {
+   "id": "inventory__configure#10",
+   "title": "Configure product",
+   "section": "Configure product > Use cases > Track different units of measure in storage",
+   "source": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/product_management/configure.html",
+   "module": "inventory",
+   "text": "A fruit juice distributor tracks multiple |UoMs| for their operations:\n\n- Fruits are purchased in tons.\n- Juice is produced and stored in kilograms.\n- Small samples are stored in grams for recipe testing.\n\n*Unit of Measure* was most suitable. Odoo automatically converts tons to kilograms during\nreceipts. However, since Odoo tracks only one |UoM| per product in the database, the company uses\nlot numbers to differentiate |UoMs|:\n\n- LOT1: Grams (g)\n- LOT2: Kilograms (kg)\n\nManual inventory adjustments are required to convert between lots, such as subtracting 1 kg from\nLOT2 to add 1,000 g to LOT1. While functional, this workaround can be time-consuming and prone to\nerrors."
+  },
+  {
    "id": "inventory__count_products#0",
    "title": "Inventory adjustments",
    "section": "Inventory adjustments",
@@ -3321,6 +3537,54 @@
    "source": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/cycle_counts.html",
    "module": "inventory",
    "text": "to change the month, click **December** to open the drop-down menu and select the\ndesired month.\n\n**Important:**\nConfirm the date entry reflects a valid calendar date.\n\nAfter all necessary changes have been made, click **Save**.\n\n**See also:**\n  - Count products\n  - Use locations"
+  },
+  {
+   "id": "inventory__daily_operations#0",
+   "title": "Inbound and outbound flows",
+   "section": "Inbound and outbound flows",
+   "source": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.html",
+   "module": "inventory",
+   "text": "Configuring inbound and outbound flows in Odoo is key to optimizing efficiency, traceability, and\ncost. Warehouse managers must balance speed and control, choosing between a streamlined process or\nadded checkpoints.\n\nOdoo offers one-step, two-step, and three-step flows, with more steps providing greater control but\nincreasing operations. The best setup depends on quality checks, packaging, and warehouse size.\n\nThis guide helps businesses determine the most suitable configuration."
+  },
+  {
+   "id": "inventory__daily_operations#1",
+   "title": "Inbound and outbound flows",
+   "section": "Inbound and outbound flows > One-step flow",
+   "source": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.html",
+   "module": "inventory",
+   "text": "The *one-step inventory flow* is the simplest option, with minimal handling steps and the least\ntraceability. In this setup, products move directly from vendors to stock or from stock to\ncustomers, with Odoo only tracking when items enter or leave the warehouse. This makes it ideal for\nbusinesses with high-volume, low-risk products or fast-moving operations where additional validation\nsteps are not necessary.\n\n- **Receiving**: Products go directly into stock.\n- **Shipping**: Products ship directly from stock.\n- **Best for**: Small warehouses, low stock levels, and non-perishable items, where minimal\nprocessing is needed before products are stored or shipped.\n\n**See also:**\nReceipts delivery one step"
+  },
+  {
+   "id": "inventory__daily_operations#2",
+   "title": "Inbound and outbound flows",
+   "section": "Inbound and outbound flows > Two-step flow",
+   "source": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.html",
+   "module": "inventory",
+   "text": "A *two-step flow* adds an input or output area for processing products before storage or shipment.\nIncoming goods can be unboxed and inspected before shelving, while outgoing shipments are sorted and\nconsolidated before dispatch. This setup improves efficiency by assigning storage teams to picking\nand stocking, while dedicated teams handle unboxing, (possibly) packing, and final verification to\nreduce order fulfillment errors.\n\n- **Receiving**: Products move to an *input* area before being transferred into stock.\n\n- Until transferred, received products are not automatically reserved for manufacturing, shipping,\nor other operations.\n\n- **Shipping**: Products move to an *output* before shipping to allow for sorting or consolidation.\n- **Best for**: Large warehouses, high stock levels, bulky items, and workflows that separate\nreceiving from storage to improve organization and efficiency.\n\nitems, and workflows that separate\nreceiving from storage to improve organization and efficiency.\n\n**See also:**\nReceipts delivery two steps"
+  },
+  {
+   "id": "inventory__daily_operations#3",
+   "title": "Inbound and outbound flows",
+   "section": "Inbound and outbound flows > Three-step flow",
+   "source": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.html",
+   "module": "inventory",
+   "text": "A three-step flow builds on the two-step process by adding a quality check and packing area,\nenforcing stricter processes and improving oversight.\n\n**Important:**\nWhile this setup enhances process control, separating picking and packing requires validation at\neach step. If the same person handles both, it may cause redundancy and slow operations.\n\nQuality checks and packing **do not** require a three-step flow. To quality check outside of this\nflow:\n\n- Enable quality control points\nseparately\n  - Perform manual quality checks\n\nActivate the Packages feature to package\noutside of the three-step flow."
+  },
+  {
+   "id": "inventory__daily_operations#4",
+   "title": "Inbound and outbound flows",
+   "section": "Inbound and outbound flows > Three-step flow",
+   "source": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.html",
+   "module": "inventory",
+   "text": "manual quality checks\n\nActivate the Packages feature to package\noutside of the three-step flow.\n\n- **Receiving**: Products follow a structured process: *input area* → *quality control* → *stock*.\n- **Shipping**: Products are *picked*, *packed*, and then *shipped*, ensuring proper handling and\norganization.\n- **Best for**: Very large warehouses with strict quality control requirements, dedicated picking\nand packing workflows, and a need for clear traceability across multiple handling stages. Suitable\nwhen multiple teams manage different steps before products are stocked or shipped.\n\n**See also:**\n  - Receipts three steps\n  - Delivery three steps"
+  },
+  {
+   "id": "inventory__daily_operations#5",
+   "title": "Inbound and outbound flows",
+   "section": "Inbound and outbound flows > Add-ons",
+   "source": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.html",
+   "module": "inventory",
+   "text": "To optimize each flow, Odoo provides additional features that can enhance the process.\n\n**Storage**\n\nTo organize and store products efficiently, use:\n\n**Delivery**\n\nTailor the outgoing shipment process to fit the business needs. Picking methods and removal\nstrategies control how products are reserved for orders, while dropshipping determines how they\nmove. Configuring these options in Odoo ensures visibility into product movement and confirms that\nitems reach customers efficiently.\n\n**Customization**\n\nOdoo's flexible framework enables businesses to tailor workflows to match specific operational\nneeds."
   },
   {
    "id": "inventory__delivery_three_steps#0",
@@ -5763,6 +6027,158 @@
    "text": "is placed, clicking **Receive Products** records the reception of new\nproducts into the database.\n\n**Note:**\nWith the **Inventory** app installed, confirming a |PO| automatically creates a receipt document,\nwith the product information and expected arrival dates automatically populated.\n\n**See also:**\nManage"
   },
   {
+   "id": "sales__contacts#0",
+   "title": "Contacts",
+   "section": "Contacts",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "Contacts are created in the **Contacts** application for all entities that are part of a company's\nbusiness, whether as a customer, a vendor, or in some other capacity. A contact record is a\nrepository of vital information for both individuals and companies, facilitating communication and\nbusiness transactions."
+  },
+  {
+   "id": "sales__contacts#1",
+   "title": "Contacts",
+   "section": "Contacts > Contact form and basic fields",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "To create a new contact, navigate to the **Contacts app**, and click the\n**New** button. A new form appears where various contact information can be added.\n\nEnter the name of the contact in the **Name (company or person)** field. This field is\n**mandatory**.\n\n**Tip:**\nContacts for individuals can be linked to contacts for companies by selecting the associated\ncompany contact in the **Company Employer** field."
+  },
+  {
+   "id": "sales__contacts#2",
+   "title": "Contacts",
+   "section": "Contacts > Contact form and basic fields",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "for companies by selecting the associated\ncompany contact in the **Company Employer** field.\n\nIn the **Email** field, enter the email address with the domain. In the\n**Phone** field, enter the contact's phone number. Enter the\n**Address** of the contact. Finally, enter the **Tax Identification Number (TIN)**\n(also called the **VAT** in some fiscal localizations the contact uses for tax and accounting purposes. If the contact\nis not subject to taxation, a `/` may be entered in this field. If it's necessary to add the DUNS\nnumber or any other identification number to the contact, this can be added by clicking the\n(**plus**) button."
+  },
+  {
+   "id": "sales__contacts#3",
+   "title": "Contacts",
+   "section": "Contacts > Contact form and basic fields > Additional fields",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "The following fields are also available on the contact form to help create a more complete entry for\nthis individual or company in the database:\n\n- **Job Position**: This field captures the position or title of the contact, if relevant. - **Website**: This field captures a relevant website address for the contact, starting with\n`http` or `https`. - **Partner Level**: This field is a drop-down menu where the designated partner level for this contact can be selected. - **Language**: This field captures the language used by the contact. All of the emails and\ndocuments generated by the database that are sent to this contact are translated into the selected\nlanguage. - **Tags**: This field allows preconfigured and custom tags to be entered to make it easier\nto search for and identify the contact within the database. Type the tags into the field or click\nthe drop-down menu and select one."
+  },
+  {
+   "id": "sales__contacts#4",
+   "title": "Contacts",
+   "section": "Contacts > Contact form and basic fields > Additional fields",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "Type the tags into the field or click\nthe drop-down menu and select one.\n\nTo create a new one, type the new tag in the field, and click\n**Create** or **Create and edit** from the resulting drop-down menu."
+  },
+  {
+   "id": "sales__contacts#5",
+   "title": "Contacts",
+   "section": "Contacts > Contact form and basic fields > Contacts tab",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "On the **Contacts** tab, additional contacts can be added that are associated with the\ncurrent contact form and any related addresses. For example, if the current Contact form is meant to\ncover a vendor company, contacts added through the **Contacts** tab can be easily identified\nas employees of that company.\n\nThis can also be used to associate multiple addresses with the current contact form. To do so, click\n**Add Related Contacts** in the **Contacts** tab. Doing so brings up the *Create\nRelated Contacts* form, in which additional addresses can be configured as regular contacts,\naddressess for invoices and deliveries, and other needs.\n\nOn the *Create Related Contacts* pop-up form, select one of the following options:"
+  },
+  {
+   "id": "sales__contacts#6",
+   "title": "Contacts",
+   "section": "Contacts > Contact form and basic fields > Contacts tab",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "On the *Create Related Contacts* pop-up form, select one of the following options:\n\n- **Contact**: This option adds another contact to the existing contact form.\n- **Invoice**: This option adds a specific invoice address to the existing contact form.\n- **Delivery**: This option adds a specific delivery address to the existing contact form.\n- **FACe Center**: This option adds a specific delivery address for a FACe Center to the\nexisting contact form.\n- **Other**: This option adds an alternate address to the existing contact form.\n\nOnce an option is selected, enter the corresponding contact information that should be used for the\nspecified address type. Odoo references invoice and delivery addresses during relevant parts of the\nsales process."
+  },
+  {
+   "id": "sales__contacts#7",
+   "title": "Contacts",
+   "section": "Contacts > Contact form and basic fields > Sales & Purchase tab",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "The **Sales & Purchase** tab only appears when the **Sales**, **Purchase**, or **Point of\nSale** applications are installed. Each of these apps adds another section to this tab when\ninstalled."
+  },
+  {
+   "id": "sales__contacts#8",
+   "title": "Contacts",
+   "section": "Contacts > Contact form and basic fields > Sales & Purchase tab > Sales section",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "Under the **Sales** heading, a specific **Salesperson** can be assigned to a work\nwith the contact. To do that, click the **Salesperson** drop-down field, and select one.\nCreate a new **Salesperson** by typing the user's name and inviting them.\n\nA **Pricelist** or **Payment Terms** can also be set, if needed. Select the\n**Pricelist** drop-down menu to choose the appropriate **Pricelist**. Click the\ndrop-down menu next to **Payment Terms** and change it to one of the preselected\n**Payment Terms** or **Search more** to find others or create a new one.\n\nClick into the **Payment Method** field to select an option from the drop-down menu.\n\nClick into the **Delivery Method** field to select an option from the drop-down menu.\n\nOther options may appear in this section as well, depending on what apps are installed in the\ndatabase and what configurations have been enabled."
+  },
+  {
+   "id": "sales__contacts#9",
+   "title": "Contacts",
+   "section": "Contacts > Contact form and basic fields > Sales & Purchase tab > Point of Sale section",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "Under the **Point Of Sale** heading, enter a **Barcode** that can be used to\nidentify this contact."
+  },
+  {
+   "id": "sales__contacts#10",
+   "title": "Contacts",
+   "section": "Contacts > Contact form and basic fields > Sales & Purchase tab > Purchase section",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "Under the **Purchase** heading, select how Group RFQs (requests for quotations) for\nthis contact should be grouped together:\n\n- **On Order**: This option groups replenishment needs together except for Made to Order\n(MTO) replenishments.\n- **Daily**: This option groups replenishment needs together if their expected arrival is on\nthe same day.\n- **Weekly**: This option groups replenishment needs together if the expected arrival is the\nsame week or week day.\n- **Always**: This option always groups replenishment needs together.\n\nSelect a default **Buyer** if the RFQs should always be assigned to the same user.\n\nSpecify **Payment Terms**, a preferred **Payment Method**, and **1099 Box**\ninformation here. A **Receipt Reminder** can be set here, as well. Select a\n**Supplier Currency** to be used for purchases from the contact."
+  },
+  {
+   "id": "sales__contacts#11",
+   "title": "Contacts",
+   "section": "Contacts > Contact form and basic fields > Sales & Purchase tab > Fiscal information",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "To assign a **Fiscal Position** to this contact, select it from the drop-down menu.\n\n**Miscellaneous section**\n\nUnder the **Misc** heading, enter a **Company ID** if applicable. Use the\n**Reference** field to add any additional information or notes for this contact.\n\nIf this contact should only be accessible for one company in a multi-company database, select it\nfrom the **Company** field drop-down list. Use the **Website** drop-down menu to\nrestrict the publishing of this contact to one website if working on a database with multiple\nwebsites.\n\nSelect one or more **Website Tags** to assist in filtering published customers on the\n`/customers` website page. Select an **Industry** for this contact from the drop-down menu.\nUse the **SLA Policies** field to assign a *Helpdesk* SLA policy to this contact."
+  },
+  {
+   "id": "sales__contacts#12",
+   "title": "Contacts",
+   "section": "Contacts > Contact form and basic fields > Accounting tab",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "The **Accounting** tab appears when the *Accounting* application is installed. Here, a user\ncan add any related **Bank accounts** or set default accounting journals. Trusted business\npartners may have **Auto-post bills** enabled, allowing for bills to post automatically,\nnever, or after 3 validations without edits.\n\nUnder the **Customer Invoices** heading, the **Peppol ID** field is used for\nrelevant tax identification information.\n\n**Partner Assignment tab**\n\nNext is the **Partner Assignment** tab, which by default includes a **Geolocation**\nsection and other partner options, including **Partner Activation** and **Partner Review** configurations. These are **only** present when the Resellers module is installed."
+  },
+  {
+   "id": "sales__contacts#13",
+   "title": "Contacts",
+   "section": "Contacts > Contact form and basic fields > Notes tab",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "The **Notes** tab is a field where notes for other users can be left on the contact form.\nThere are no settings that can be configured within this tab.\n\n**UBO tab**\n\nThe UBO (Ultimate Beneficial Owner) tab contains a snapshot of the **Holdings** information\nfrom the **Equity** app, as well as information for the individual contact. The fields visible here\nmay change depending on the other apps installed in the Odoo database, as well. The **UBO**\ntab is **only** present when the **Equity** app is installed.\n\nTo request the information required for the UBO (Ultimate Beneficial Owner) tab, click the\n**Action** icon, then select **Request UBO Form** to send an email to\nthe contact."
+  },
+  {
+   "id": "sales__contacts#14",
+   "title": "Contacts",
+   "section": "Contacts > Smart buttons",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "At the top of the contact form, some additional *smart buttons* may be available.\n\nHere, Odoo displays a variety of records related to this contact that were created within other\napps. Odoo integrates information from every single one of its apps, so there may be multiple smart\nbuttons that appear automatically in this section. For example, when the **Sales** app is\ninstallled, there is a **Sales** smart button, where all the sales orders and quotations\nrelated to this customer from the **Sales** app are accessible.\n\nDeliveries, documents, loyalty cards, and direct debits are *also* linked to smart buttons, should\nthere be any outstanding/on-file for this contact.\n\nIf the contact is a partner, the user can visit their partner page on the Odoo-built website by\nclicking the **Go to Website** smart button."
+  },
+  {
+   "id": "sales__contacts#15",
+   "title": "Contacts",
+   "section": "Contacts > Views",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "The **Contacts** app's dashboard offers five different views to help manage contacts at a glance.\nThese views are:\n\n- **List**: Displays contacts in a detailed list, allowing for easy\nviewing of detailed individual records, including graphical representations of the smart buttons\nthat appear on each contact's form. This is the default view upon opening the app. - **Kanban**: Displays contacts as tiles resembling business cards. This view presents the same information as the list view, but in a more visual format. It also\nshows any tags associated with a contact, which are not visible in **List** view. - **Map**: Displays a map with pins for contacts with address\ninformation on their form. All contacts, including those without address information, are\ndisplayed in a sidebar. Pins on the map may be moused over to highlight the corresponding contact\nin the sidebar."
+  },
+  {
+   "id": "sales__contacts#16",
+   "title": "Contacts",
+   "section": "Contacts > Views",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "Pins on the map may be moused over to highlight the corresponding contact\nin the sidebar.\n\nThe forms of contacts may be opened by clicking them in the sidebar. Addresses\nassociated with more than one contact have a number on them to denote how many contacts have that\nlocation on their forms. - **Hierarchy**: Displays contacts as tiles resembling\nbusiness cards, similar to the Kanban view. This view adds a **# Contacts** button to\ncontacts that have other records associated with them. When clicked, this button rearranges the\npage to showcase the contact information for those associated records, making it easy to view at a\nglance which contacts are employees or otherwise affiliated with each other. - **Activities**: Displays a grid of all contacts with associated\nupcoming activities."
+  },
+  {
+   "id": "sales__contacts#17",
+   "title": "Contacts",
+   "section": "Contacts > Views",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "- **Activities**: Displays a grid of all contacts with associated\nupcoming activities.\n\nActivities can also be scheduled and managed from within this view and are\ntracked on the contact's chatter. Please note, this view does not directly interface with apps\nsuch as the **CRM** app, because those apps may be referencing **Contact** app data, but tracking\nsomething separate, such as *Opportunities*."
+  },
+  {
+   "id": "sales__contacts#18",
+   "title": "Contacts",
+   "section": "Contacts > Archive contacts",
+   "source": "https://www.odoo.com/documentation/20.0/applications/essentials/contacts.html",
+   "module": "sales",
+   "text": "If a user decides they no longer want to have this contact active, the record can be archived. To do\nthat, click into an individual contact in any of the views, or select multiple contacts at once in\n**List** view. Click the **Actions** menu and click **Archive**. Then, click the **Archive** button in the resulting\n**Confirmation** pop-up window.\n\nArchived contacts can be searched for with the **Archived** filter in the search bar.\nArchived contacts have an **Archived** banner denoting their status.\n\n**Tip:**\nTo unarchive contacts, just click into the contact or select it and use the    **Actions** menu again and click **Unarchive**. Upon doing so, the\n**Archived** banner is removed and the contact is restored.\n\n**See also:**\n  - Add different addresses in CRM\n  - [Odoo's eLearning Contacts tutorial](https://www.odoo.com/slides/slide/contacts-2527?fullscreen=1)"
+  },
+  {
    "id": "sales__create_quotations#0",
    "title": "Create quotations",
    "section": "Create quotations",
@@ -6193,6 +6609,158 @@
    "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/sales_quotations/get_signature_to_validate.html",
    "module": "sales",
    "text": "Clients can view the online signature in developer mode.\n\nTo view a online signature from a paid invoice, go to **Sales app > Orders > Orders** and select the desired sales order. A new tab, **Customer Signature**, is available.\nClick the tab to view the electronic signature as well as the **Signed By** and\n**Signed On** information.\n\n**See also:**\n  - Quote template\n  - Get paid to validate"
+  },
+  {
+   "id": "sales__import#0",
+   "title": "Import products",
+   "section": "Import products",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "The Odoo **Sales** app provides a template for importing products with categories and variants,\nwhich can be opened and edited with any spreadsheet software (Microsoft Excel, OpenOffice, Google\nSheets, etc.) A properly formatted spreadsheet can be uploaded to an Odoo database. Within minutes,\nall the products and their variants are live within Odoo and accessible in the product catalog."
+  },
+  {
+   "id": "sales__import#1",
+   "title": "Import products",
+   "section": "Import products > Download template",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "To import products with categories and variants, download the *Import Template for Products*. Once\ndownloaded, the template can be adjusted and customized, then uploaded into an Odoo database.\n\nTo download the template, navigate to **Sales app > Products > Products**. On the\n**Products** page, click the **(Action)** icon in the upper-left\ncorner. From the drop-down menu, select the **Import records** option.\n\nSelecting **Import records** opens a new page with an **Import Template for Products** link to download the template. Once downloaded, open the spreadsheet file to customize it."
+  },
+  {
+   "id": "sales__import#2",
+   "title": "Import products",
+   "section": "Import products > Common product import template considerations",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "When modifying the product import template, keep in mind the following:\n\n- Unnecessary columns may be removed. - Keeping the **Internal Reference** column is recommended. - Having a unique identifier (e.g., `FURN_001`) for each product in the **Internal Reference** column can be helpful in many cases. This number can even be reused from previous\nsoftware spreadsheets to ease the transition into Odoo. For example, when updating imported\nproducts, the same file can be imported several times without creating duplicates. - Do **not** change the labels of columns that are meant to be imported. Otherwise, Odoo won't\nrecognize them, requiring them to be configured manually on the import screen. - New columns may be added to the template spreadsheet, if desired. However, newly added columns\n**must** exist in Odoo."
+  },
+  {
+   "id": "sales__import#3",
+   "title": "Import products",
+   "section": "Import products > Common product import template considerations",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "However, newly added columns\n**must** exist in Odoo.\n\nIf Odoo can't match a column's name with a field, it can be matched\nmanually during the import process.\n\nWhen importing a completed template, Odoo displays a page showing all the elements of the newly\nconfigured product template spreadsheet separated by **File Column**, **Odoo Field**, and **Comments**. To manually match a column name with a field in Odoo, click the\n**Odoo Field** drop-down menu next to the **File Column** that needs a manual\nadjustment and select the appropriate field."
+  },
+  {
+   "id": "sales__import#4",
+   "title": "Import products",
+   "section": "Import products > Import product template spreadsheet",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "After customizing the product template spreadsheet, return to the Odoo product import page, where\nthe template download link is found, and click the **Upload File** button in the upper-left\ncorner. A pop-up window appears where the completed product template spreadsheet file can be\nselected and uploaded to Odoo.\n\nAfter that, Odoo displays a page that shows all the elements of the newly configured product\ntemplate spreadsheet, organized by **File Column**, **Odoo Field**, and\n**Comments**.\n\nFrom here, the **File Column** can be manually assigned to an **Odoo Field**, if\nnecessary."
+  },
+  {
+   "id": "sales__import#5",
+   "title": "Import products",
+   "section": "Import products > Import product template spreadsheet",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "From here, the **File Column** can be manually assigned to an **Odoo Field**, if\nnecessary.\n\nTo ensure everything is appropriate and that all the columns and fields are aligned correctly, click\nthe **Test** button in the upper-left corner. If everything is lined up and applied\ncorrectly, Odoo displays a blue banner at the top of the page that reads **Everything seems valid**. If there are any errors, Odoo displays a red banner at the top of the page with instructions\non where to locate the specific issues and how to fix them. Once those errors are fixed, click\n**Test** again to ensure all necessary issues have been remedied appropriately.\n\nIf additional product template spreadsheets need to be uploaded, click the **Load Data File** button, select the desired template, and repeat the process."
+  },
+  {
+   "id": "sales__import#6",
+   "title": "Import products",
+   "section": "Import products > Import product template spreadsheet",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "uploaded, click the **Load Data File** button, select the desired template, and repeat the process.\n\nWhen everything is ready, click the **Import** button. When clicked, Odoo instantly imports\nthose products and reveals the main **Products** page, with a pop-up message in the\nupper-right corner. This pop-up message informs the user how many products were successfully\nimported.\n\nAt this point, all the newly imported products are accessible and editable on the\n**Products** page."
+  },
+  {
+   "id": "sales__import#7",
+   "title": "Import products",
+   "section": "Import products > Import relation fields, attributes, and variants",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "It's important to note that an item in an Odoo database always has connections to other items. For\nexample, a product is linked to product categories, attributes, vendors, and related information.\nThese links/connections are known as relations.\n\n**Note:**\nTo import product relations, the records of the related object **must be imported first** from\ntheir own list menu."
+  },
+  {
+   "id": "sales__import#8",
+   "title": "Import products",
+   "section": "Import products > Import relation fields, attributes, and variants > Relation fields",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "In Odoo, product forms include several fields that can be modified and customized at any time. These\nfields are available on every tab of a product form. While these fields can be edited directly on\nthe product form, they can also be modified via a product import. Relation fields of this nature can\n**only** be imported for products if the fields already exist in the database. For example, if a\nuser attempts to import a product with a *Product Type*, it must be one of the preconfigured product\ntypes in the database (e.g., *Tracked Product*, *Untracked*, etc.)."
+  },
+  {
+   "id": "sales__import#9",
+   "title": "Import products",
+   "section": "Import products > Import relation fields, attributes, and variants > Relation fields",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "of the preconfigured product\ntypes in the database (e.g., *Tracked Product*, *Untracked*, etc.).\n\nTo import information for a relation field on a product import template spreadsheet, add the name of\nthe field as a column name/title on the spreadsheet. Then add the desired relation field option on\nthe appropriate product line. When all desired relation field information has been entered, save the\nspreadsheet and import it to the database. Go to the **Sales app > Products > Products**. On the **Product** page click the **(Action)** icon and\nselect **Import records > Upload File**.\n\nOnce the spreadsheet with the newly-configured relation field information has been uploaded, click\n**Import**, and Odoo returns to the **Products** page. The new information can be\nfound on the **Products** page."
+  },
+  {
+   "id": "sales__import#10",
+   "title": "Import products",
+   "section": "Import products > Import relation fields, attributes, and variants > Attributes and values",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "Odoo supports importing attributes and values for both pre-existing and newly imported products.\nAttributes and values **must** be uploaded through a separate spreadsheet or CSV file before they\ncan be applied to other products.\n\nThe column names/titles for the attributes and values spreadsheet should be: **Attribute**,\n**Display Type**, **Variant Creation Mode**, and **Values / Value**.\n\n- **Attribute**: The name of the attribute (e.g., `Size`).\n- **Display Type**: The display type used in the product configurator. There are three\ndisplay type options:\n\n- **Radio**: Values displayed as radio buttons.\n- **Selection**: Values displayed in a selection list.\n- **Color**: Values denoted as a color selection."
+  },
+  {
+   "id": "sales__import#11",
+   "title": "Import products",
+   "section": "Import products > Import relation fields, attributes, and variants > Attributes and values",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "Values displayed in a selection list.\n- **Color**: Values denoted as a color selection.\n\n- **Variant Creation Mode**: The way variants are created when applied to a product. This\noption **cannot** be changed once the attribute has been changed on at least one product. There\nare three variant creation mode options:\n\n- **Instantly**: With this option, all possible variants are created as soon as the\nattribute and its values are added to a product.\n- **Dynamically**: With this option, each variant is created **only** when its\ncorresponding attributes and values are added to a sales order.\n- **Never**: With this option, variants are **never** created for the attribute.\n\n- **Values/Value**: Values pertaining to the corresponding attribute. If there are multiple\nvalues for the same attribute, they need to be on separate lines in the spreadsheet."
+  },
+  {
+   "id": "sales__import#12",
+   "title": "Import products",
+   "section": "Import products > Import relation fields, attributes, and variants > Attributes and values",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "are multiple\nvalues for the same attribute, they need to be on separate lines in the spreadsheet.\n\nOnce the desired attributes and values have been entered and saved in the spreadsheet, the sheet may\nbe imported and uploaded to Odoo. To do that, navigate to **Sales app > Configuration > Attributes**. On the **Attributes** page, click the **(Action)** icon and select **Import records > Upload File**.\n\nOnce the spreadsheet with the newly-configured attributes and values has been uploaded, click\n**Import** to load the **Attributes** page and review and edit the newly added\nattributes."
+  },
+  {
+   "id": "sales__import#13",
+   "title": "Import products",
+   "section": "Import products > Import relation fields, attributes, and variants > Product variants",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "Before importing product variants, it's best to set up their product attributes with the desired\ndisplay type, creation mode, and values. Attributes with names that are not found during the import\nprocess are instead created with default values. Attribute values that are not found are also\nautomatically created and added to the first corresponding attribute by name. Duplicated attribute\nnames may cause issues during this process.\n\n**Example:**\nThe minimal amount of information to import product variants is as follows.\n\nThe *Name* column defines the product template name and is used to group all the variants with\nthe same name under a unique product template.\n\nThe *Product Values* column defines the product template name and is used to group all the\nvariants with the same name under a unique product template."
+  },
+  {
+   "id": "sales__import#14",
+   "title": "Import products",
+   "section": "Import products > Import relation fields, attributes, and variants > Product variants",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "name and is used to group all the\nvariants with the same name under a unique product template.\n\n=========  ========================\nName       Product Values\n=========  ========================\nOdoo polo  Sleeves: Long, Size: S\nOdoo polo  Sleeves: Long, Size: M\nOdoo polo  Sleeves: Short, Size: S\nOdoo polo  Sleeves: Short, Size: M\nOdoo polo  Sleeves: Short, Size: L\n=========  ========================\n\n**Important:**\nCommas cannot be used in attribute and value names since they are used by the database to\nseparate items from each other.\n\nWhen product attributes and values are configured in the database, they can be used in product\nimport spreadsheets to add more information and detail to imported products."
+  },
+  {
+   "id": "sales__import#15",
+   "title": "Import products",
+   "section": "Import products > Import relation fields, attributes, and variants > Product variants",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "can be used in product\nimport spreadsheets to add more information and detail to imported products.\n\nTo import products with product attributes and values, the product import template spreadsheet must\nbe configured with specific **Product Attributes / Attribute**, **Product Attributes / Values**, and **Name** columns. These specific columns are **required** to\nimport products with specific variants properly.\n\n- **Name**: The product's name.\n- **Product Attributes / Attribute**: The name of the attribute.\n- **Product Attributes / Values**: The values pertaining to the corresponding attribute.\n\n**Tip:**\nTo import multiple values, separate them with a single comma (**not a comma followed by a\nspace**) in the product import template spreadsheet (e.g., `furniture,couch,home`)."
+  },
+  {
+   "id": "sales__import#16",
+   "title": "Import products",
+   "section": "Import products > Import relation fields, attributes, and variants > Product variants",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "followed by a\nspace**) in the product import template spreadsheet (e.g., `furniture,couch,home`).\n\nWhen the desired products and product variants have been entered and saved in the spreadsheet, they\ncan be imported into Odoo. To do that, navigate to **Sales app > Products > Products**. On the **Products** page, click the **(Action)** icon and\nselect **Import records > Upload File**.\n\nOnce the spreadsheet with the newly-configured products and product variants has been uploaded,\nclick **Import**. Odoo loads the **Products** page, where the newly added products\ncan be found.\n\nTo view and modify the attributes and variants on any products, select the desired product from the\n**Products** page, and click the **Attributes \\& Variants** tab."
+  },
+  {
+   "id": "sales__import#17",
+   "title": "Import products",
+   "section": "Import products > Import relation fields, attributes, and variants > Product variants",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "the desired product from the\n**Products** page, and click the **Attributes \\& Variants** tab.\n\n**Example:**\nA furniture company wants to import their existing product list into Odoo **Sales** app. Several\nof the company's products have different variations:\n\n- Customizable Desk\n\n- Color: White, Black\n  - Legs: Wood, Steel\n  - Stool\n\n- Color: Green, Navy\n  - Seat: Leather, Wood\n\nIn the template, the Customizable desk and Stool are in the **Name** column with Color,\nLegs, and Seat in the **Product Attribute/Attribute** column. White, black, wood, steel,\nand leather are all in the **Product Attribute/Value** column."
+  },
+  {
+   "id": "sales__import#18",
+   "title": "Import products",
+   "section": "Import products > Importing products and product variants from files",
+   "source": "https://www.odoo.com/documentation/20.0/applications/sales/sales/products_prices/products/import.html",
+   "module": "sales",
+   "text": "Files with product information can be imported from both the Product menu and the Product Variants\nmenu. By default, Odoo splits large files into batches of 2,000 rows. For variant imports, all\nvariants of the same template must be imported in the same batch. To ensure that no products are\nmissed, set the import batch size to a greater amount than the number of products to import.\n\n**See also:**\nVariants"
   },
   {
    "id": "sales__invoicing_policy#0",
