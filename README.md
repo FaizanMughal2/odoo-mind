@@ -10,8 +10,8 @@ Built for the Pak Angels GenAI & Agentic AI Mid Hackathon (Cohort 12).
 - Numbered how-to steps with citations like [1], and an expandable **Sources** list linking to the original pages
 - Honest refusals: off-topic or uncovered questions are declined instead of invented
 - A module filter, sample questions, 👍/👎 feedback and a per-session question limit
-- **Impact tab:** estimates hours and money saved per month, with the formula shown on screen
-- **Live Odoo tab (optional):** an AI agent that writes and runs its own read-only queries against your Odoo database ("top 5 customers by sales", "overdue invoices")
+- **Live Odoo tab:** leaders ask "what deliveries are late?", "what stock is low?" or "who owes us money?" and an AI agent writes and runs its own read-only queries against live Odoo data. No opening reports, filtering or exporting
+- **Impact tab:** estimates hours and money saved per month for leaders (live data) and staff (how-to answers), with the formula shown on screen
 
 ## Architecture
 

@@ -13,7 +13,8 @@ General chatbots don't solve this. They mix up Odoo versions, invent menu paths,
 **OdooMind** is an AI assistant for Odoo users:
 - **Ask OdooMind (RAG):** plain-English answers from the official Odoo 20 documentation and the company's SOPs. Every answer has numbered citations and source links, and it says honestly when it doesn't know.
 - **Live Odoo (AI agent):** questions about real data ("top 5 customers by sales", "overdue invoices"). The agent writes, validates, repairs and runs its own read-only queries.
-- **Impact calculator:** shows the time and money saved for a given company size.
+- **Live answers for leaders:** a CEO or director asks "what deliveries are late?", "what stock is low?" or "who owes us money?" and gets the answer from live Odoo data in seconds, without opening reports or asking someone to prepare them.
+- **Impact calculator:** shows the time and money saved, for leaders (live data) and staff (how-to answers).
 
 ## 3. Target users
 
@@ -44,7 +45,8 @@ General chatbots don't solve this. They mix up Odoo versions, invent menu paths,
 3. As an accountant, I ask "how do I issue a credit note?" and can open the cited page to check.
 4. As a manager, I ask "which customer invoices are overdue?" and get a table and a summary from live Odoo data.
 5. As any user, I ask something off-topic and get a polite refusal, not an invented answer.
-6. As a decision maker, I enter my company size in the Impact tab and see the expected savings.
+6. As a CEO or director, I ask what is late, what is in stock or who owes us money, and get the answer without opening Odoo reports.
+7. As a decision maker, I enter my company size in the Impact tab and see the expected savings.
 
 ## 6. Functional requirements
 
@@ -99,21 +101,29 @@ General chatbots don't solve this. They mix up Odoo versions, invent menu paths,
 
 **API cost estimate at scale.** A documentation answer uses about 2,500 input tokens and 300 output tokens. As an illustration, Gemini's published paid price for Gemini 3.8 Flash is $0.75 per 1M input tokens and $3.75 per 1M output tokens (through 31 Dec 2026):
 - Per question: 2,500 × $0.75/1M + 300 × $3.75/1M ≈ **$0.003**
-- 2,167 questions/month (example below) ≈ **$6.50 per month**
+- 2,167 staff questions/month (example below) ≈ **$6.50 per month**
 
 A live-agent question uses about 3 LLM calls, so roughly 3–4× that. Check current pricing before budgeting, because prices change.
 
 ### Expected savings (same formula as the Impact tab)
-- Questions per month = employees × questions per employee per week × 52 ÷ 12
+The biggest saving is for leaders. Today a CEO or director who wants to know what is late, what stock is low or who owes money has to open Odoo, find the report, filter and export it, or wait for someone to prepare it. With OdooMind they just ask.
+
+For each group:
+- Questions per month = people × questions per person per week × 52 ÷ 12
 - Hours saved = questions per month × minutes saved ÷ 60
 - Money saved = hours saved × hourly cost
 
-**Worked example:** 50 employees, 10 questions each per week, 6 minutes saved per question, PKR 1,500 per hour
-- Questions per month = 50 × 10 × 4.33 = **2,167**
-- Hours saved per month = 2,167 × 6 ÷ 60 = **217 hours**
-- Money saved = 217 × 1,500 = **PKR 325,000 per month**, or **PKR 3.9 million per year**
+**Worked example (the Impact tab's defaults):**
 
-This is conservative: it ignores the time saved for the colleague who would have been interrupted, and faster onboarding.
+| Group | People | Questions / week each | Minutes saved | Hourly cost | Questions / month | Hours / month | Saved / month |
+|---|---|---|---|---|---|---|---|
+| Leaders (live data) | 5 | 15 | 15 | PKR 5,000 | 325 | 81 | PKR 406,250 |
+| Staff (how-to) | 50 | 10 | 6 | PKR 1,500 | 2,167 | 217 | PKR 325,000 |
+| **Total** | | | | | | **298** | **PKR 731,250** |
+
+That is **PKR 8.8 million per year**, and 56% of it comes from leaders getting live answers.
+
+This is conservative: it ignores the time saved for the analyst or colleague who would have prepared the report or answered the question, faster decisions (spotting late deliveries or overdue invoices the same day), and faster onboarding.
 
 ## 11. Risks and mitigations
 

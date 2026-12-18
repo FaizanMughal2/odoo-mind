@@ -35,8 +35,9 @@
 - 100% free tier
 
 **10. Impact**
-- 50 employees × 10 questions/week × 6 min saved → **217 hours/month**
-- At PKR 1,500/hour → **PKR 325,000/month, PKR 3.9M/year**
+- Leaders (live data): 5 managers × 15 questions/week × 15 min saved (no report to open) at PKR 5,000/hour → **81 hours, PKR 406,250/month**
+- Staff (how-to): 50 employees × 10 questions/week × 6 min saved at PKR 1,500/hour → **217 hours, PKR 325,000/month**
+- Total → **298 hours/month, PKR 731K/month, PKR 8.8M/year**
 - Eval: 25/25 in-scope answered with correct sources, 5/5 off-topic refused
 
 **11. Team** *(placeholders)*

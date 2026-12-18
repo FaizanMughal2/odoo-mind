@@ -30,6 +30,35 @@ def calculate(employees: int, questions_per_week: float, minutes_saved_per_quest
     return ImpactResult(questions, hours, money, money * 12)
 
 
+@dataclass
+class CombinedImpact:
+    leaders: ImpactResult   # live-data questions instead of opening reports
+    staff: ImpactResult     # how-to questions instead of asking colleagues
+    hours_per_month: float
+    money_per_month: float
+    money_per_year: float
+
+
+def combined(leaders: tuple[int, float, float, float], staff: tuple[int, float, float, float]) -> CombinedImpact:
+    """Each tuple is (people, questions per person per week, minutes saved per question, hourly cost)."""
+    lead, st = calculate(*leaders), calculate(*staff)
+    money = lead.money_saved_per_month + st.money_saved_per_month
+    return CombinedImpact(lead, st, lead.hours_saved_per_month + st.hours_saved_per_month, money, money * 12)
+
+
+def monthly_series_groups(groups: dict[str, float], adoption_months: int = 6, months: int = 12) -> list[dict]:
+    """Cumulative savings per group (full monthly saving given per group), with a linear adoption ramp."""
+    rows, totals = [], {g: 0.0 for g in groups}
+    for m in range(1, months + 1):
+        adoption = min(1.0, m / adoption_months) if adoption_months else 1.0
+        row = {"month": m}
+        for g, monthly in groups.items():
+            totals[g] += monthly * adoption
+            row[g] = totals[g]
+        rows.append(row)
+    return rows
+
+
 def monthly_series(employees: int, questions_per_week: float, minutes_saved_per_question: float,
                    hourly_cost: float, adoption_months: int = 6, months: int = 12) -> list[dict]:
     """Cumulative savings over a year, with usage ramping up linearly over the adoption period."""

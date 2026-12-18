@@ -241,45 +241,69 @@ def chat_tab(module: str | None, retriever: Retriever) -> None:
 def impact_tab() -> None:
     st.subheader("💰 What could OdooMind save your company?")
     st.caption("Change the inputs to match your company. All numbers update instantly.")
+    currency = st.selectbox("Currency", ["PKR", "USD", "EUR", "GBP"], index=0)
+    pkr = currency == "PKR"
 
+    st.markdown("#### 📊 1. Leaders: instant answers from live Odoo data")
+    st.caption(
+        "A CEO or director asks *\"What deliveries are late? What stock is low? Who owes us money?\"* "
+        "and gets the answer in seconds, instead of opening Odoo, finding the report, filtering and "
+        "exporting it, or waiting for someone to prepare it."
+    )
     c1, c2, c3, c4 = st.columns(4)
-    employees = c1.number_input("Employees using Odoo", 1, 100_000, 50, step=5)
-    per_week = c2.number_input("Odoo questions per employee per week", 0.0, 100.0, 10.0, step=1.0)
-    minutes = c3.number_input("Minutes saved per question", 0.0, 120.0, 6.0, step=1.0,
-                              help="Time no longer spent asking a colleague, searching or waiting for an answer.")
-    currency = c4.selectbox("Currency", ["PKR", "USD", "EUR", "GBP"], index=0)
-    hourly = st.number_input(f"Average fully loaded cost of one employee hour ({currency})", 0.0,
-                             1_000_000.0, 1500.0 if currency == "PKR" else 25.0, step=100.0 if currency == "PKR" else 1.0)
+    leaders = c1.number_input("Managers and directors", 0, 10_000, 5, step=1)
+    l_q = c2.number_input("Data questions per leader per week", 0.0, 200.0, 15.0, step=1.0)
+    l_min = c3.number_input("Minutes per manual report check", 0.0, 240.0, 15.0, step=1.0,
+                            help="Opening the right report, filtering, exporting, or waiting for someone to send it.")
+    l_cost = c4.number_input(f"Leader hourly cost ({currency})", 0.0, 10_000_000.0,
+                             5000.0 if pkr else 80.0, step=500.0 if pkr else 5.0)
 
-    r = impact.calculate(employees, per_week, minutes, hourly)
+    st.markdown("#### 🧑‍💼 2. Staff: instant how-to answers")
+    st.caption("Employees ask how to do something in Odoo or what the company policy is, instead of interrupting a colleague.")
+    c1, c2, c3, c4 = st.columns(4)
+    employees = c1.number_input("Employees using Odoo", 0, 100_000, 50, step=5)
+    s_q = c2.number_input("How-to questions per employee per week", 0.0, 100.0, 10.0, step=1.0)
+    s_min = c3.number_input("Minutes saved per question", 0.0, 120.0, 6.0, step=1.0,
+                            help="Time no longer spent asking a colleague, searching or waiting for an answer.")
+    s_cost = c4.number_input(f"Employee hourly cost ({currency})", 0.0, 1_000_000.0,
+                             1500.0 if pkr else 25.0, step=100.0 if pkr else 1.0)
+
+    r = impact.combined((leaders, l_q, l_min, l_cost), (employees, s_q, s_min, s_cost))
+    st.markdown("#### ✅ Total")
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Questions answered / month", f"{r.questions_per_month:,.0f}")
-    m2.metric("Hours saved / month", f"{r.hours_saved_per_month:,.0f}")
-    m3.metric(f"Saved / month ({currency})", f"{r.money_saved_per_month:,.0f}")
-    m4.metric(f"Saved / year ({currency})", f"{r.money_saved_per_year:,.0f}")
+    m1.metric("Hours saved / month", f"{r.hours_per_month:,.0f}")
+    m2.metric(f"Saved / month ({currency})", f"{r.money_per_month:,.0f}")
+    m3.metric(f"Saved / year ({currency})", f"{r.money_per_year:,.0f}")
+    m4.metric("Leaders' share of savings",
+              f"{(r.leaders.money_saved_per_month / r.money_per_month * 100) if r.money_per_month else 0:.0f}%")
 
-    rows = impact.monthly_series(employees, per_week, minutes, hourly, adoption_months=6)
-    df = pd.DataFrame(rows)
+    groups = {"Leaders (live data)": r.leaders.money_saved_per_month,
+              "Staff (how-to)": r.staff.money_saved_per_month}
+    df = pd.DataFrame(impact.monthly_series_groups(groups, adoption_months=6))
     df["Month"] = df["month"].map(lambda m: f"M{m:02d}")
     st.markdown(f"**Cumulative savings in the first year ({currency})**, with usage ramping up to 100% over 6 months")
-    st.bar_chart(df.set_index("Month")["cumulative"], y_label=currency, color="#714B67")
+    st.bar_chart(df.set_index("Month")[list(groups)], y_label=currency, color=["#714B67", "#017E84"])
 
     with st.expander("📐 Formula and assumptions", expanded=True):
         st.markdown(
             f"""
-- **Questions per month** = employees × questions per employee per week × 52 ÷ 12
-  = {employees:,} × {per_week:g} × 4.33 = **{r.questions_per_month:,.0f}**
-- **Hours saved per month** = questions per month × minutes saved ÷ 60 = **{r.hours_saved_per_month:,.0f} h**
-- **Money saved per month** = hours saved × hourly cost = **{currency} {r.money_saved_per_month:,.0f}**
+For each group: **questions per month** = people × questions per person per week × 52 ÷ 12,
+**hours saved** = questions × minutes saved ÷ 60, **money saved** = hours × hourly cost.
+
+| | Questions / month | Hours saved / month | Saved / month ({currency}) |
+|---|---|---|---|
+| Leaders (live data) | {r.leaders.questions_per_month:,.0f} | {r.leaders.hours_saved_per_month:,.0f} | {r.leaders.money_saved_per_month:,.0f} |
+| Staff (how-to) | {r.staff.questions_per_month:,.0f} | {r.staff.hours_saved_per_month:,.0f} | {r.staff.money_saved_per_month:,.0f} |
+| **Total** | | **{r.hours_per_month:,.0f}** | **{r.money_per_month:,.0f}** |
 
 Assumptions:
-- Each answered question saves the asker's time. Time saved for the colleague who would
-  otherwise have been interrupted is **not** counted, so this is conservative.
-- The chart assumes adoption grows linearly to 100% over the first 6 months. The headline
-  metrics show full adoption.
-- Running cost of this demo is zero (free tiers). At company scale, API cost is small
-  compared with the savings: see the PRD's finance section.
-- Faster onboarding of new hires is a further benefit that is not included in the numbers.
+- Only the asker's time is counted. Time saved for the analyst or colleague who would otherwise
+  prepare the report or answer the question is **not** counted, so this is conservative.
+- Faster decisions (spotting late deliveries or overdue invoices the same day) and faster
+  onboarding are real benefits that are not included in the numbers.
+- The chart assumes adoption grows linearly to 100% over 6 months. The headline metrics show full adoption.
+- Running cost of this demo is zero (free tiers). At company scale, API cost is small compared
+  with the savings: see the PRD's finance section.
 """
         )
 
