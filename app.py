@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import uuid
+from collections import OrderedDict
 
 import pandas as pd
 import streamlit as st
@@ -29,11 +30,58 @@ MODULE_CHOICES = {"All modules": None, **{label: key for key, label in config.MO
 
 # --- State ------------------------------------------------------------------
 
+MAX_STORED_SESSIONS = 500  # oldest conversations are dropped first
+
+
+@st.cache_resource
+def chat_store() -> OrderedDict:
+    """Server-side memory of conversations, keyed by the session id in the URL (?sid=...).
+
+    Streamlit's session_state is reset when the page is refreshed. Keeping a copy here lets a
+    refresh restore the conversation. It lives in memory only: an app restart clears it.
+    """
+    return OrderedDict()
+
+
+def _session_id() -> str:
+    sid = st.query_params.get("sid", "")
+    if not (len(sid) == 32 and all(c in "0123456789abcdef" for c in sid)):
+        sid = uuid.uuid4().hex
+        st.query_params["sid"] = sid
+    return sid
+
+
 def init_state() -> None:
     ss = st.session_state
+    if "sid" not in ss:  # first run of this browser session (new visit or a page refresh)
+        ss.sid = _session_id()
+        saved = chat_store().get(ss.sid)
+        if saved:
+            ss.messages = saved["messages"]
+            ss.questions_asked = saved["questions_asked"]
+            if saved.get("live"):
+                ss.live = saved["live"]
+            for key, value in saved["feedback"].items():
+                ss[key] = value
     ss.setdefault("messages", [])        # {"id", "role", "content", "sources", "refused"}
     ss.setdefault("questions_asked", 0)
     ss.setdefault("pending_question", None)
+
+
+def save_state() -> None:
+    """Copy this session's conversation to the server-side store (survives a page refresh)."""
+    ss = st.session_state
+    store = chat_store()
+    store[ss.sid] = {
+        "messages": list(ss.messages),
+        "questions_asked": ss.questions_asked,
+        "live": ss.get("live"),
+        "feedback": {f"fb_{m['id']}": ss[f"fb_{m['id']}"] for m in ss.messages
+                     if ss.get(f"fb_{m['id']}") is not None},
+    }
+    store.move_to_end(ss.sid)
+    while len(store) > MAX_STORED_SESSIONS:
+        store.popitem(last=False)
 
 
 @st.cache_resource(show_spinner="Loading the knowledge base…")
@@ -80,6 +128,7 @@ def sidebar() -> str | None:
             for msg in st.session_state.messages:
                 st.session_state.pop(f"fb_{msg['id']}", None)
             st.session_state.messages = []
+            save_state()
             st.rerun()
 
         st.divider()
@@ -183,6 +232,7 @@ def chat_tab(module: str | None, retriever: Retriever) -> None:
     st.session_state.messages += [user_msg, answer_msg]
     if not answer_msg.get("error"):
         st.session_state.questions_asked += 1
+    save_state()
     st.rerun()  # redraw so the sidebar counters and feedback buttons are current
 
 
@@ -362,6 +412,7 @@ def main() -> None:
             live_tab()
     with tabs[0]:
         chat_tab(module, retriever)
+    save_state()  # also captures feedback clicks and Live Odoo answers
 
 
 main()
