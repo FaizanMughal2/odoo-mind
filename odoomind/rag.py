@@ -148,7 +148,9 @@ def answer(question: str, retriever: Retriever, module: str | None = None,
     text = text.replace(NO_ANSWER_TOKEN, "").strip()
 
     # Show the passages the model cited; fall back to all retrieved ones if it cited none.
-    cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", text) if 1 <= int(n) <= len(hits)})
+    # Citations look like [2], [2][4] or [2, 4].
+    found = [n for group in re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", text) for n in re.split(r"\s*,\s*", group)]
+    cited = sorted({int(n) for n in found if 1 <= int(n) <= len(hits)})
     numbers = cited or list(range(1, len(hits) + 1))
     sources = []
     for n in numbers:

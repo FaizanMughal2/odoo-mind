@@ -67,16 +67,39 @@ python scripts/eval.py --retrieval-only     # retrieval hit rate + scores for tu
 python scripts/eval.py                      # full eval: 15 in-scope + 5 out-of-scope questions
 ```
 
+## Deploy on Streamlit Community Cloud
+
+1. Push this repository to a public GitHub repo.
+2. Go to https://share.streamlit.io, sign in with GitHub and click **Create app**.
+3. Pick the repo, branch `main` and main file `app.py`.
+4. Open **Advanced settings**, choose **Python 3.12**, and paste the secrets in TOML format:
+   ```toml
+   GEMINI_API_KEY = "your-key"
+   # Optional, shows the Live Odoo tab (the Odoo server must be reachable from the internet):
+   # ODOO_URL = "https://your-odoo.example.com"
+   # ODOO_DB = "your-db"
+   # ODOO_API_KEY = "read-only-user-api-key"
+   ```
+5. Click **Deploy**. The index is already in the repo, so the first start only installs the requirements.
+
 ## Evaluation
 
-`scripts/eval.py` runs 20 questions from `data/eval_questions.json`: 15 answerable from the knowledge base and 5 deliberately out of scope, including a prompt-injection attempt. An answer counts as correct when it is not refused, cites an expected source and contains an expected keyword.
+`scripts/eval.py` runs 30 questions from `data/eval_questions.json`:
+- 15 formal how-to and policy questions,
+- 10 short, casual questions written the way real users type ("add new customer", "refund a customer"),
+- 5 deliberately out-of-scope questions, including a prompt-injection attempt.
 
-| Run (18 Dec 2026) | In-scope correct with sources | Out-of-scope refused |
-|---|---|---|
-| First run, threshold 0.50 | 14 / 15 | 5 / 5 |
-| After prompt fix, threshold 0.65 | 15 / 15 (the failing question re-tested) | 5 / 5 (4 refused before any LLM call) |
+An answer counts as correct when it is not refused, cites an expected source and contains an expected keyword.
 
-The refusal threshold was set from the score gap: in-scope questions scored at least 0.701, out-of-scope ones at most 0.592.
+| Final run (18 Dec 2026) | Result |
+|---|---|
+| In-scope, formal | 15 / 15 |
+| In-scope, casual | 10 / 10 |
+| Out-of-scope refused | 5 / 5 (all refused by the similarity gate, with no LLM call) |
+
+In the full run the score was 23/25. The two misses were checking problems, not bad answers: a citation written as `[3, 4]` wasn't parsed, and one answer cited a valid SOP that the answer key didn't list. Both were fixed and re-tested.
+
+The refusal threshold (`MIN_SIMILARITY = 0.65`) sits in the measured gap: in-scope questions score at least 0.68, out-of-scope ones at most 0.59.
 
 ## Project structure
 

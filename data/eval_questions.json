@@ -256,7 +256,8 @@
    "style": "casual",
    "question": "add new customer",
    "expected_sources": [
-    "essentials/contacts"
+    "essentials/contacts",
+    "sop06"
    ],
    "keywords": [
     "contact",
